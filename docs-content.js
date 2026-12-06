@@ -48,7 +48,7 @@
 <h3 id="install-mac">Install on Mac</h3>
 <p>macOS 13 Ventura or later, Apple silicon or Intel.</p>
 <ol>
-<li>Download the .dmg from the <a href="index.html#install">download section</a>, open it and drag Better Explora into Applications.</li>
+<li>Download the .dmg from the <a href="install.html">download section</a>, open it and drag Better Explora into Applications.</li>
 <li>The app isn't notarized by Apple, so macOS blocks the first launch. On macOS 15 or later: open the app once, then System Settings ▸ Privacy &amp; Security, scroll down and click <b>Open Anyway</b>. On macOS 13 and 14: Control-click the app ▸ Open.</li>
 <li>If macOS says the app is “damaged”, run this in Terminal and open it again: <code>xattr -dr com.apple.quarantine "/Applications/Better Explora.app"</code></li>
 </ol>
@@ -81,7 +81,7 @@
 <h3 id="install-mac">Cài trên Mac</h3>
 <p>macOS 13 Ventura trở lên, chip Apple hoặc Intel.</p>
 <ol>
-<li>Tải file .dmg ở <a href="index.html#install">mục tải về</a>, mở ra và kéo Better Explora vào Applications.</li>
+<li>Tải file .dmg ở <a href="install.html">mục tải về</a>, mở ra và kéo Better Explora vào Applications.</li>
 <li>App chưa được Apple notarize nên macOS chặn lần mở đầu. macOS 15 trở lên: mở app một lần, rồi vào System Settings ▸ Privacy &amp; Security, cuộn xuống và bấm <b>Open Anyway</b>. macOS 13 và 14: Control-click vào app ▸ Open.</li>
 <li>Nếu macOS báo app “damaged”, chạy dòng này trong Terminal rồi mở lại: <code>xattr -dr com.apple.quarantine "/Applications/Better Explora.app"</code></li>
 </ol>
@@ -988,7 +988,7 @@ ${note("Những gì chưa vẽ được có trong <a href=\"#limitations\">Giớ
       // ------------------------------------------------------------------ Privacy
       { id: "privacy", icon: "🔒", t: { en: "Privacy", vi: "Quyền riêng tư" },
         en: `
-<p>Better Explora works on your computer. It has no account, no analytics and no server that collects anything.</p>
+<p>Better Explora works on your computer. It has no account, no analytics and no server of its own that collects anything. The full <a href="privacy.html">Privacy Policy</a> lists what is sent, to whom and for how long it is kept.</p>
 <h3 id="privacy-local">What stays on your computer</h3>
 <p>Your files, the media index, thumbnails and scrub previews, tags, ratings and labels (kept in the index, not written into your files unless you turn on XMP), date adjustments, import checksums, transcripts made on your Mac, Visual Search, Remove Background and the app's log. The index and cache live in <code>~/.mediaindex</code> on Mac.</p>
 <h3 id="privacy-online">What goes online, and when</h3>
@@ -996,11 +996,12 @@ ${note("Những gì chưa vẽ được có trong <a href=\"#limitations\">Giớ
 <li><b>Update check</b>: once a day (Settings ▸ Updates can turn it off) the app downloads the update information from this website. Nothing about you or your files is sent. On Mac (0.397 and later) the update information is signed and the app checks the signature and the download's checksum before opening anything.</li>
 <li><b>Model downloads</b>: the speech, Visual Search and Remove Background models are downloaded when you turn those features on.</li>
 <li><b>Cloud transcription and AI features</b> (only if you set them up with your own key in Settings ▸ AI Services or Transcribe): audio of the clip you transcribe, or the transcript text you send to AI Review, goes to the service you chose. Ask AI sends the words you type (with dates and group names), never file names or pictures.</li>
+<li><b>Pro key</b>: buying goes through Polar, which takes the payment. When you activate a key the app sends Polar the key and a short label for this computer (for example "Mac 3f9a2c", never its name), then checks the key with Polar about every 3 days when online.</li>
 </ul>
 <h3 id="privacy-reports">Crash and bug reports</h3>
 <p>Nothing is sent automatically. After a crash, the next launch shows macOS's crash report and lets you look at it, copy it or save it. Help ▸ Report a Bug… shows the whole report before anything leaves: your home folder appears as <code>~</code>, and file and folder names are replaced with [path] unless you tick <b>Include file and folder names</b>. You choose to copy it, save it, or open it in your email app.</p>`,
         vi: `
-<p>Better Explora chạy trên máy của bạn. Không cần tài khoản, không thu thống kê, không có máy chủ nào thu thập gì.</p>
+<p>Better Explora chạy trên máy của bạn. Không cần tài khoản, không thu thống kê, không có máy chủ riêng nào thu thập gì. <a href="privacy.html">Chính sách quyền riêng tư</a> đầy đủ ghi rõ gửi gì, gửi cho ai và giữ trong bao lâu.</p>
 <h3 id="privacy-local">Những gì nằm lại trên máy</h3>
 <p>File của bạn, chỉ mục media, thumbnail và ảnh xem lướt, tag, sao và nhãn (giữ trong chỉ mục, không ghi vào file trừ khi bạn bật XMP), phần chỉnh ngày chụp, mã kiểm khi nhập thẻ, transcript làm trên máy, Visual Search, Remove Background và log của app. Chỉ mục và cache nằm ở <code>~/.mediaindex</code> trên Mac.</p>
 <h3 id="privacy-online">Những gì lên mạng, và khi nào</h3>
@@ -1008,6 +1009,7 @@ ${note("Những gì chưa vẽ được có trong <a href=\"#limitations\">Giớ
 <li><b>Kiểm tra cập nhật</b>: mỗi ngày một lần (tắt được trong Settings ▸ Updates) app tải thông tin cập nhật từ website này. Không gửi gì về bạn hay file của bạn. Trên Mac (từ 0.397) thông tin cập nhật có chữ ký, app kiểm chữ ký và mã kiểm của file tải về trước khi mở.</li>
 <li><b>Tải model</b>: model nhận giọng nói, Visual Search và Remove Background được tải khi bạn bật các tính năng đó.</li>
 <li><b>Transcript qua cloud và tính năng AI</b> (chỉ khi bạn tự cài key của mình trong Settings ▸ AI Services hoặc Transcribe): âm thanh của clip bạn transcript, hoặc chữ transcript bạn gửi cho AI Review, được gửi tới dịch vụ bạn chọn. Ask AI gửi câu bạn gõ (kèm ngày và tên nhóm), không bao giờ gửi tên file hay hình.</li>
+<li><b>Key Pro</b>: việc mua đi qua Polar, bên nhận thanh toán. Khi bạn kích hoạt key, app gửi cho Polar key và một nhãn ngắn cho máy này (ví dụ "Mac 3f9a2c", không bao giờ là tên máy), sau đó khoảng 3 ngày một lần kiểm key với Polar khi có mạng.</li>
 </ul>
 <h3 id="privacy-reports">Báo cáo crash và báo lỗi</h3>
 <p>Không gì được gửi tự động. Sau một lần app bị thoát đột ngột, lần mở sau sẽ hiện báo cáo crash của macOS để bạn xem, chép hoặc lưu. Help ▸ Report a Bug… hiện toàn bộ báo cáo trước khi bạn gửi: thư mục Home hiện là <code>~</code>, tên file và thư mục được thay bằng [path] trừ khi bạn tick <b>Include file and folder names</b>. Bạn tự chọn chép, lưu, hay mở trong app email.</p>` },
