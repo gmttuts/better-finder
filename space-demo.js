@@ -360,14 +360,14 @@
       // still, clip]: the clip under the playhead plays in the frame; a still (no clip) pushes in slowly instead.
       apps: {
         premiere: { label: "Premiere Pro", tracks: ["V2", "V1", "A1", "A2"], media: ["dog", "lookbook", "sunset"] },
-        resolve: { label: "DaVinci Resolve", tracks: ["V2", "V1", "A1", "A2"], media: ["drone", "product", "waves"] },
-        fcp: { label: "Final Cut Pro", tracks: ["Titles", "Storyline", "Music", "Sound"], media: ["lake", "mountains", "coastsunset"] },
+        resolve: { label: "DaVinci Resolve", tracks: ["V2", "V1", "A1", "A2"], media: ["sneaker", "drone", "waves"] },
+        fcp: { label: "Final Cut Pro", tracks: ["Titles", "Storyline", "Music", "Sound"], media: ["lake", "peaks", "cliffs"] },
       },
       media: {
         lookbook: ["Red_Dress.mov", "frame-lookbook.webp", "lookbook.mp4"], dog: ["Dog_Beach.mov", "frame-dog.webp", "dog.mp4"],
-        sunset: ["Sunset_Bay.mov", "sunset-poster.webp", "sunset.mp4"], product: ["Sneaker_Hero.mov", "product.webp"],
+        sunset: ["Sunset_Bay.mov", "sunset-poster.webp", "sunset.mp4"], sneaker: ["Sneaker_Walk.mov", "frame-sneaker.webp", "sneaker.mp4"],
         drone: ["Drone_Coast.mov", "frame-drone.webp", "drone.mp4"], waves: ["Open_Water.mov", "waves-poster.webp", "waves.webm"],
-        lake: ["Lake_Dawn.mov", "frame-lake.webp", "lake.mp4"], mountains: ["Tatras_Snow.mov", "mountains.webp"], coastsunset: ["Cliffs_Sunset.mov", "coastsunset.webp"],
+        lake: ["Lake_Dawn.mov", "frame-lake.webp", "lake.mp4"], peaks: ["Snow_Pass.mov", "frame-peaks.webp", "peaks.mp4"], cliffs: ["Cliffs_Sunset.mov", "frame-cliffs.webp", "cliffs.mp4"],
       },
       // [track, start %, width %, what]: a number is one of the project's three clips
       clips: [

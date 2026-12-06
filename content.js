@@ -175,7 +175,7 @@ window.SITE = {
       { g: "design", view: "affinity",name: "Logo_Mark.afdesign",   kind: "Affinity Designer 2" },
       { g: "design", view: "pdf",     name: "Brand_Book.pdf",       kind: "PDF · 24 pages", img: "assets/demo/real/beach.webp" },
       { g: "code",   view: "code",    name: "export_frames.py",     kind: "Python · 18 lines" },
-      { g: "code",   view: "lottiejson", name: "Loading_Dots.json", kind: "Lottie animation · JSON", src: "assets/demo/loader.json", dwell: 7000 },
+      { g: "code",   view: "lottiejson", name: "Upload_Done.json", kind: "Lottie animation · JSON", src: "assets/demo/done.json", dwell: 7000 },
       { g: "code",   view: "code",    name: "Make_Lower_Thirds.jsx", kind: "After Effects script · 17 lines" },
       { g: "video",  view: "video",   name: "Sunset_Timelapse.mp4", kind: "H.264 · 1920×1080 · 25 fps", src: "assets/demo/real/sunset.mp4", poster: "assets/demo/real/sunset-poster.webp" },
       { g: "video",  view: "video",   name: "Countdown_Leader.mov", kind: "ProRes 422 HQ · 3840×2160 · 24 fps", src: "assets/demo/hd/countdown.mp4" },
