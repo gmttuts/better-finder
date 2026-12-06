@@ -1,0 +1,33 @@
+/* refunds.html, terms.html, privacy.html (owner, 6 Dec): one readable column, a contents list on wide screens */
+.lg { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; padding-top: clamp(40px, 6vw, 72px); }
+.lg-head h1 { font-size: clamp(30px, 4.4vw, 48px); margin: 0 0 10px; }
+.lg-head .fine { margin: 0; }
+.lg-note { margin: 18px 0 0; padding: 12px 16px; border-radius: 12px; background: var(--panel); color: var(--muted); font-size: 14px; max-width: 44em; }
+.lg-toc { display: none; }
+.lg-body { max-width: 44em; font-size: 16px; line-height: 1.65; }
+.lg-body h2 { font-size: 21px; margin: 40px 0 10px; scroll-margin-top: 80px; }
+.lg-body h2:first-child { margin-top: 0; }
+.lg-body p, .lg-body ul { margin: 0 0 14px; }
+.lg-body ul { padding-left: 20px; }
+.lg-body li + li { margin-top: 6px; }
+.lg-body a { color: var(--text); }
+/* long paths and links break anywhere, so a phone never scrolls sideways */
+.lg-body a, .lg-body code, .lg-body td { overflow-wrap: anywhere; }
+.lg-body code { font: 14px var(--mono, ui-monospace, monospace); padding: 1px 5px; border-radius: 5px; background: var(--panel); }
+.lg-body table { width: 100%; border-collapse: collapse; margin: 6px 0 18px; font-size: 14.5px; line-height: 1.45; }
+.lg-body th, .lg-body td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+.lg-body th { font-weight: 600; }
+@media (min-width: 1000px) {
+  .lg { grid-template-columns: 220px minmax(0, 1fr); column-gap: 64px; }
+  .lg-head { grid-column: 1 / -1; }
+  .lg-toc { display: block; position: sticky; top: 90px; align-self: start; font-size: 14px; }
+  .lg-toc a { display: block; padding: 5px 0; color: var(--muted); text-decoration: none; }
+  .lg-toc a:hover { color: var(--text); }
+}
+@media (max-width: 600px) {
+  .lg-body table, .lg-body thead, .lg-body tbody, .lg-body tr, .lg-body th, .lg-body td { display: block; }
+  .lg-body thead { display: none; }
+  .lg-body tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .lg-body td { padding: 2px 0; border: 0; }
+  .lg-body td:first-child { font-weight: 600; }
+}

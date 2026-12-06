@@ -91,7 +91,7 @@
     <div class="fd-tries"><span class="fd-try-t"></span>${D.tries.map((_, i) => `<button type="button" data-try="${i}"></button>`).join("")}</div>`;
 
   const input = $("input"), body = $(".fd-body"), live = $("[data-live]");
-  const st = { tab: "search", chips: [], colors: [], adv: { kind: 0, size: 0, date: 0, ratio: 0, tags: 0, folders: 0 }, folded: new Set(["media", "also"]), order: [], sel: 0 };
+  const st = { tab: "search", chips: [], colors: [], like: null, adv: { kind: 0, size: 0, date: 0, ratio: 0, tags: 0, folders: 0 }, folded: new Set(["media", "also"]), order: [], sel: 0 };
 
   // ---------------------------------------------------------------- Search tab
   const CHIP = /(^|\s)(kind|ext|tag|in|color):(\S+)\s/i, SAID = /(^|\s)(said|transcript):\s/i;
@@ -158,12 +158,29 @@
   const empty = (a, b = "", tag = "li") => `<${tag} class="fd-empty" role="option" aria-disabled="true"><b>${a}</b>${b ? `<span>${b}</span>` : ""}</${tag}>`;
 
   // ---------------------------------------------------------------- Visual tab (all of it is Pro: colour, Visual Search, Find Similar)
+  const SMALL = new Set(["a", "an", "the", "on", "in", "at", "of", "with", "over", "by", "and"]);
   const PRO_NOTE = `<p class="fd-pro"><span class="pro-badge">PRO</span>The Visual tab is part of Better Explora Pro: colours, what pictures and clips show, and pictures like yours.</p>`;
+  // Find Similar: pictures like the one dropped in, by what they show and by their colours
+  function likeHits(f0) {
+    const w0 = new Set(f0.sees.split(" "));
+    return FILES.filter((f) => f !== f0 && f.sees && f.c).map((f) => {
+      const w = f.sees.split(" "), same = w.filter((x) => w0.has(x)).length / Math.max(w0.size, w.length);
+      const col = f.c.reduce((a, [c, p]) => a + Math.min(p, (f0.c.find(([n]) => n === c) || [, 0])[1]), 0) / 100;
+      return { f, s: Math.round(100 * (0.55 * same + 0.45 * col)) };
+    }).filter((h) => h.s >= 15).sort((a, b) => b.s - a.s);
+  }
   function visualTab(q) {
     const sw = `<div class="fd-sw" role="group" aria-label="Colours">${COLORS.map(([c, hex]) =>
       `<button type="button" data-color="${c}" aria-pressed="${st.colors.includes(c)}"><i style="--c:${hex}"></i>${cap(c)}</button>`).join("")}
       <span class="fd-eye" title="Eyedropper (⌘E)">${ICON.drop}</span><span class="fd-custom">Custom…</span></div>`;
     const words = fold(q).split(/\s+/).filter(Boolean);
+    if (st.like) {
+      const hits = likeHits(st.like);
+      return { n: hits.length, html: sw + PRO_NOTE + `${hdr("Looks like " + esc(st.like.n), hits.length, "what it shows and its colours")}
+        <div class="fd-grid" role="listbox" id="fd-list" aria-labelledby="fd-gh">${hits.slice(0, 8).map(({ f, s }) => `<figure class="fd-tile" role="option" aria-selected="false">
+          <span class="fd-pic"><img src="${f.th}" alt="" loading="lazy" decoding="async"><b>${s}%</b></span>
+          <figcaption>${esc(f.n)}</figcaption></figure>`).join("")}</div>` };
+    }
     if (st.colors.length) {
       // pictures that have every chosen colour, by how much of the picture it covers (the smaller share when there are two)
       const hits = FILES.filter((f) => f.c).map((f) => {
@@ -178,14 +195,18 @@
           <figcaption>${esc(f.n)}</figcaption></figure>`).join("") || empty("No picture is mostly this colour.", "", "div")}</div>` };
     }
     if (words.length) {
-      // what the picture shows: Visual Search, part of Better Explora Pro
-      const hits = FILES.filter((f) => f.sees).map((f) => ({ f, s: words.filter((w) => f.sees.includes(w)).length / words.length }))
+      // what the picture shows: Visual Search, part of Better Explora Pro. Small words ("on the") don't count; under
+      // each picture, what it sees, the words that matched first and in bold, so it is clear why it is there
+      const want = words.filter((w) => !SMALL.has(w));
+      const hits = FILES.filter((f) => f.sees).map((f) => ({ f, s: want.filter((w) => f.sees.includes(w)).length / (want.length || 1) }))
         .filter((h) => h.s > 0).sort((a, b) => b.s - a.s);
+      const seen = (f) => { const w = f.sees.split(" "), hit = (x) => want.some((y) => x.includes(y));
+        return w.filter(hit).map((x) => `<b>${esc(x)}</b>`).concat(w.filter((x) => !hit(x)).map(esc)).slice(0, 4).join(" · "); };
       return { n: hits.length, html: sw + PRO_NOTE + `
         ${hdr("Best matches", hits.length, "how well it matches · where in the clip")}
         <div class="fd-grid" role="listbox" id="fd-list" aria-labelledby="fd-gh">${hits.slice(0, 8).map(({ f, s }, i) => `<figure class="fd-tile" role="option" aria-selected="false">
-          <span class="fd-pic"><img src="${f.th}" alt="" loading="lazy" decoding="async"><b>${Math.round(28 + s * 10 - i)}%</b>${f.k === "video" ? `<em>at 0:${String(4 + i * 3).padStart(2, "0")}</em>` : ""}</span>
-          <figcaption>${esc(f.n)}</figcaption></figure>`).join("") || empty("Nothing looks like that here.", "", "div")}</div>` };
+          <span class="fd-pic"><img src="${f.th}" alt="" loading="lazy" decoding="async"><b>${Math.round(34 + s * 58 - i)}%</b>${f.k === "video" ? `<em>at 0:${String(4 + i * 3).padStart(2, "0")}</em>` : ""}</span>
+          <figcaption>${esc(f.n)}<span class="fd-sees">${seen(f)}</span></figcaption></figure>`).join("") || empty("Nothing looks like that here.", "", "div")}</div>` };
     }
     return { n: null, html: sw + PRO_NOTE + `<p class="fd-hint">Pick a colour, or type what the picture shows.</p>` };
   }
@@ -248,8 +269,8 @@
     input.setAttribute("aria-expanded", !!$("#fd-list", body));
     body.dataset.view = st.tab;
     $(".fd-ico").innerHTML = ICON[st.tab];
-    const chips = st.tab === "visual" ? st.colors.map((c) => ({ k: "color", v: cap(c), c })) : st.tab === "search" ? st.chips : [];
-    $(".fd-chips").innerHTML = chips.map((c, i) => `<span class="fd-chip">${c.k}:${c.c ? `<i style="--c:${HEX[c.c]}"></i>` : ""}${c.v ? ` <b>${esc(c.v)}</b>` : ""}<button type="button" data-unchip="${i}" aria-label="Remove ${c.k} ${esc(c.v || "")}" tabindex="-1">×</button></span>`).join("");
+    const chips = st.tab === "visual" ? (st.like ? [{ k: "like", v: st.like.n, th: st.like.th }] : st.colors.map((c) => ({ k: "color", v: cap(c), c }))) : st.tab === "search" ? st.chips : [];
+    $(".fd-chips").innerHTML = chips.map((c, i) => `<span class="fd-chip">${c.k}:${c.c ? `<i style="--c:${HEX[c.c]}"></i>` : ""}${c.th ? `<img src="${c.th}" alt="">` : ""}${c.v ? ` <b>${esc(c.v)}</b>` : ""}<button type="button" data-unchip="${i}" aria-label="Remove ${c.k} ${esc(c.v || "")}" tabindex="-1">×</button></span>`).join("");
     input.placeholder = chips.length ? "" : PLACE[st.tab];
     $(".fd-count").textContent = st.tab === "search" ? `${D.total.toLocaleString("en-US")} items · ${ms < 1 ? "< 1" : Math.round(ms)} ms` : r.n == null ? "" : `${r.n} · 0.0 s`;
     $$("[data-tab]").forEach((b) => {
@@ -294,6 +315,8 @@
   root.addEventListener("pointerdown", took);
   root.addEventListener("keydown", took, true);
   root.addEventListener("focusin", took);
+  // left alone for a while (and not typing in it), it runs its searches again
+  BF.idle(root, () => { user = false; live.setAttribute("aria-live", "off"); startAuto(); });
 
   input.addEventListener("input", () => { if (st.tab === "search") chipsFromText(); draw(); say(); });
   input.addEventListener("keydown", (e) => {
@@ -301,28 +324,32 @@
     else if (e.key === "Backspace" && !input.value && input.selectionStart === 0) {
       // Delete in the empty field takes away the last chip, colour or condition
       if (st.tab === "search" && st.chips.length) st.chips.pop();
+      else if (st.tab === "visual" && st.like) st.like = null;
       else if (st.tab === "visual" && st.colors.length) st.colors.pop();
       else if (st.tab === "advanced" && st.order.length) st.adv[st.order.pop()] = 0;
       else return;
       e.preventDefault(); draw(); say();
-    } else if (e.key === "Escape" && (input.value || st.chips.length || st.colors.length)) {
-      e.preventDefault(); input.value = ""; st.chips = []; st.colors = []; draw(); say();
+    } else if (e.key === "Escape" && (input.value || st.chips.length || st.colors.length || st.like)) {
+      e.preventDefault(); input.value = ""; st.chips = []; st.colors = []; st.like = null; draw(); say();
     }
   });
-  // tabs: click, or the arrows / Home / End on the tab row (focus follows)
-  $(".fd-tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-tab]"); if (b) setTab(b.dataset.tab); });
+  // tabs: click, or the arrows / Home / End on the tab row (focus follows). On the home page the section's tabs follow.
+  const pick = (id) => { only && mode(id); root.dispatchEvent(new CustomEvent("tabpick", { bubbles: true, detail: id })); };
+  $(".fd-tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-tab]"); if (b) { setTab(b.dataset.tab); pick(b.dataset.tab); } });
   $(".fd-tabs").addEventListener("keydown", (e) => {
     const i = TABS.findIndex(([id]) => id === st.tab), last = TABS.length - 1;
     const j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: last }[e.key];
     if (j == null) return;
     e.preventDefault();
     setTab(TABS[(j + TABS.length) % TABS.length][0], true);
+    pick(st.tab);
   });
   root.addEventListener("click", (e) => {
     const c = e.target.closest("[data-color]"), a = e.target.closest("[data-adv]"), g = e.target.closest("[data-fold]"), x = e.target.closest("[data-unchip]");
     const r = e.target.closest(".fd-row, .fd-tile");
     if (c) {
       const k = c.dataset.color;
+      st.like = null;
       st.colors = st.colors.includes(k) ? st.colors.filter((v) => v !== k) : st.colors.concat(k).slice(-2);
     } else if (a) {
       const k = a.dataset.adv;
@@ -330,7 +357,7 @@
       st.order = st.order.filter((x) => x !== k).concat(st.adv[k] ? [k] : []); // the order conditions were set, for Delete
     }
     else if (g) { const id = g.dataset.fold; st.folded.has(id) ? st.folded.delete(id) : st.folded.add(id); }
-    else if (x) { const i = +x.dataset.unchip; if (st.tab === "visual") st.colors.splice(i, 1); else st.chips.splice(i, 1); }
+    else if (x) { const i = +x.dataset.unchip; if (st.tab === "visual") st.like ? (st.like = null) : st.colors.splice(i, 1); else st.chips.splice(i, 1); }
     else if (r) { select($$(".fd-row, .fd-tile", body).indexOf(r)); return; }
     else return;
     // the control that was clicked is drawn again: keep the focus on its new copy
@@ -343,32 +370,78 @@
 
   // ---------------------------------------------------------------- what it does by itself, and the Try buttons
   const tries = $$("[data-try]");
-  let typing = 0;
-  function play(i, animate) {
-    const tr = D.tries[i];
-    clearInterval(typing);
-    st.chips = []; st.colors = []; st.order = []; st.adv = { kind: 0, size: 0, date: 0, ratio: 0, tags: 0, folders: 0 };
-    input.value = "";
-    tries.forEach((b, k) => b.setAttribute("aria-pressed", k === i));
-    if (tr.color) { st.colors = [tr.color]; setTab("visual"); return; }
-    if (tr.set) {
-      st.tab = "advanced";
-      for (const [k, v] of Object.entries(tr.set)) st.adv[k] = Math.max(0, ADV[k][1].indexOf(v));
-      st.order = Object.keys(tr.set);
-      st.folded = new Set(["media", "also"]);
-      draw(); return;
-    }
-    st.tab = tr.tab;
-    if (!animate) { input.value = tr.q; chipsFromText(); draw(); return; }
-    let n = 0;
-    draw();
-    typing = setInterval(() => {
-      input.value += tr.q[n++];
-      chipsFromText(); draw();
-      if (n >= tr.q.length) clearInterval(typing);
-    }, 85);
+  // On the home page Visual / Search / Advanced are also the section's tabs (tabs.js): the demo then plays and offers
+  // only the searches of the open one. Without those tabs it goes through all of them.
+  let only = null;
+  const list = () => D.tries.map((_, i) => i).filter((i) => !only || D.tries[i].tab === only);
+  function mode(m) {
+    only = m;
+    tries.forEach((b, i) => (b.hidden = D.tries[i].tab !== m));
+    next = list()[0];
   }
-  tries.forEach((b) => b.addEventListener("click", () => { took(); play(+b.dataset.try, !reduce); say(); }));
+  // Every timed step of the demo goes through later(): cancel() drops all that are still waiting
+  let timers = [], run = 0;
+  const later = (ms, fn) => { const r = run; timers.push(setTimeout(() => r === run && fn(), ms)); };
+  const cancel = () => { run++; timers.forEach(clearTimeout); timers = []; $$(".fd-ghost", document).forEach((g) => g.remove()); };
+  // a control the demo is about to use lights up, then gives a small press once used
+  const flash = (sel, cls) => { const b = $(sel); if (b) { b.classList.remove(cls); void b.offsetWidth; b.classList.add(cls); } };
+  const dirty = () => input.value || st.chips.length || st.colors.length || st.like || st.order.length;
+  // The last search goes away bit by bit, the way a person clears it (owner, 6 Dec: it jumped to the next one):
+  // letters, then chips, the dropped picture, colours (their swatch lets go) or conditions (back to Any)
+  function unwind(done) {
+    const v = input.value;
+    if (v) { input.value = v.slice(0, v.length > 10 ? -2 : -1); draw(); return later(25, () => unwind(done)); }
+    if (st.chips.length) { st.chips.pop(); draw(); return later(120, () => unwind(done)); }
+    if (st.like) { st.like = null; draw(); return later(150, () => unwind(done)); }
+    if (st.colors.length) { const c = st.colors.pop(); draw(); flash(`[data-color="${c}"]`, "tap"); return later(160, () => unwind(done)); }
+    if (st.order.length) { const k = st.order.pop(); st.adv[k] = 0; draw(); flash(`[data-adv="${k}"]`, "tap"); return later(160, () => unwind(done)); }
+    later(120, done);
+  }
+  // Find Similar: the picture flies from the files behind the palette into the field
+  function drop(f, done) {
+    const tile = $$(".fd-back span").find((el) => el.style.backgroundImage.includes(f.th));
+    const a = tile && tile.getBoundingClientRect(), b = $(".fd-field").getBoundingClientRect();
+    if (!a || !a.width || !b.width) return done();
+    const g = document.createElement("img");
+    g.src = f.th; g.alt = ""; g.className = "fd-ghost";
+    g.style.cssText = `left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px`;
+    document.body.appendChild(g);
+    const dx = b.left + 90 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+    const r = run;
+    g.animate([{ transform: "none" }, { transform: "translate(0,-10px) scale(1.06)", offset: 0.25 }, { transform: `translate(${dx}px,${dy}px) scale(.16)`, opacity: 0.6 }],
+      { duration: 700, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" }).finished.then(() => { g.remove(); if (r === run) done(); }, () => g.remove());
+  }
+  function play(i, animate, smooth) {
+    const tr = D.tries[i];
+    tries.forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+    if (animate && smooth && st.tab === tr.tab && dirty()) return unwind(() => play(i, animate, false));
+    st.chips = []; st.colors = []; st.like = null; st.order = []; st.adv = { kind: 0, size: 0, date: 0, ratio: 0, tags: 0, folders: 0 };
+    input.value = "";
+    st.tab = tr.tab;
+    if (tr.set) st.folded = new Set(["media", "also"]);
+    draw();
+    // colours are picked one after another, conditions set one after another
+    const picks = tr.color || tr.colors ? (tr.colors || [tr.color]).map((c) => [`[data-color="${c}"]`, () => st.colors.push(c)])
+      : tr.set ? Object.entries(tr.set).map(([k, v]) => [`[data-adv="${k}"]`, () => { st.adv[k] = Math.max(0, ADV[k][1].indexOf(v)); st.order.push(k); }])
+      : null;
+    if (picks) {
+      if (!animate) { picks.forEach(([, set]) => set()); draw(); return; }
+      picks.forEach(([sel, set], n) => {
+        later(80 + n * 450, () => flash(sel, "pre"));
+        later(330 + n * 450, () => { set(); draw(); flash(sel, "tap"); });
+      });
+      return;
+    }
+    if (tr.like) {
+      const f = FILES.find((x) => x.n === tr.like);
+      const show = () => { st.like = f; draw(); flash(".fd-chip", "tap"); };
+      if (animate) drop(f, show); else show();
+      return;
+    }
+    if (!animate) { input.value = tr.q; chipsFromText(); draw(); return; }
+    [...tr.q].forEach((ch, n) => later(40 + n * 65, () => { input.value += ch; chipsFromText(); draw(); }));
+  }
+  tries.forEach((b) => b.addEventListener("click", () => { took(); cancel(); play(+b.dataset.try, !reduce, false); say(); }));
 
   // The ⌘K key (Ctrl K on Windows / Linux) in the palette's bottom bar: it goes down each time the demo starts a search,
   // and a click puts the cursor in the field, the way ⌘K opens the palette in the app.
@@ -376,18 +449,36 @@
   const press = () => { if (reduce) return; key.classList.remove("down"); void key.offsetWidth; key.classList.add("down"); };
   key.addEventListener("click", () => { took(); press(); input.focus(); input.select(); });
 
-  let auto = 0, next = 0, onScreen = false;
-  const step = () => { next = (next + 1) % D.tries.length; press(); play(next, true); };
-  const startAuto = () => { if (!user && !reduce && !auto && onScreen && !document.hidden) { press(); play(next, true); auto = setInterval(step, 4800); } };
-  const stopAuto = () => { clearInterval(auto); auto = 0; clearInterval(typing); };
+  // one search every STEP ms; the section's tabs (index.html data-dur) give each of theirs that long, less 0.3 s so the
+  // tab turns before the last search starts going away
+  const STEP = 4400;
+  let auto = false, next = 0, onScreen = false;
+  const step = (first) => {
+    if (!first) { const l = list(); next = l[(l.indexOf(next) + 1) % l.length]; }
+    press(); play(next, true, true);
+    later(STEP, () => step(false));
+  };
+  const startAuto = () => { if (!user && !reduce && !auto && onScreen && !document.hidden) { auto = true; step(true); } };
+  const stopAuto = () => { cancel(); auto = false; };
   document.addEventListener("visibilitychange", () => (document.hidden ? stopAuto() : startAuto()));
+  // a section tab opened one of the palette's tabs: show it at once, playing its searches until the visitor takes over
+  const panel = root.closest('[role="tabpanel"]');
+  if (panel) panel.addEventListener("tabopen", (e) => {
+    const m = e.detail.mode;
+    if (!m || m === only) return;
+    mode(m);
+    stopAuto();
+    user = false;
+    live.setAttribute("aria-live", "off");
+    if (!reduce && onScreen && !document.hidden) startAuto(); else play(next, false, false);
+  });
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; onScreen ? startAuto() : stopAuto(); }, { threshold: 0.35 }).observe(root);
   }
 
   function texts() {
     $(".fd-try-t").textContent = t("find.try");
-    tries.forEach((b, i) => (b.textContent = t("find.try." + i)));
+    tries.forEach((b, i) => (b.textContent = t("find.try." + D.tries[i].k)));
     input.setAttribute("aria-label", t("find.type"));
     $("kbd", key).textContent = BF.os === "mac" ? "⌘ K" : "Ctrl K";
     $("span", key).textContent = t("find.key");
@@ -396,5 +487,5 @@
   const underline = () => { const tab = $(`[data-tab="${st.tab}"]`); $(".fd-line").style.cssText = `left:${tab.offsetLeft}px;width:${tab.offsetWidth}px`; };
   if ("ResizeObserver" in window) new ResizeObserver(underline).observe($(".fd-tabs")); else window.addEventListener("resize", underline);
   texts();
-  play(0, false);
+  play(0, false, false);
 })();

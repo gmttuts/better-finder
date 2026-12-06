@@ -3,53 +3,69 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Better Explora — the file browser made for media</title>
-  <meta name="description" content="Better Explora replaces Finder for everyone who works with media (video, photos, motion, 3D, design) on Mac (Windows 11 and Linux on the way): press Space on any file to see it, from RAW photos and PSDs to Lottie, After Effects and Premiere projects. Find any file as you type with ⌘K. Hover-scrub, a real player, transcripts. Free version, Pro adds more.">
+  <title>Better Explora: the file browser made for media</title>
+  <meta name="description" content="Better Explora replaces Finder for everyone who works with media (video, photos, motion, 3D, design) on Mac (Windows 11 and Linux on the way): press Space to see your files without their apps, from RAW photos and PSDs to Lottie, After Effects and Premiere projects. Find any file as you type with ⌘K. Hover-scrub, a real player, transcripts. Free version, Pro adds more.">
+  <link rel="canonical" href="https://betterthingslab.com/explora/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Better Explora">
+  <meta property="og:url" content="https://betterthingslab.com/explora/">
   <meta property="og:title" content="Better Explora">
-  <meta property="og:description" content="The Finder, made for media. Press Space on any file to see it, ⌘K to find it.">
-  <meta property="og:image" content="assets/icon.png">
-  <link rel="icon" href="assets/favicon.png">
+  <meta property="og:description" content="The Finder, made for media. Press Space to see your files without their apps, ⌘K to find them.">
+  <meta property="og:image" content="https://betterthingslab.com/explora/assets/og-2026.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="icon" href="assets/favicon-2026.png">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("bf.theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
   <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="styles-b.css">
+  <link rel="stylesheet" href="assets/work-thumbs.css">
+  <link rel="stylesheet" href="assets/extra-pages.css"><!-- DRAFT 1 Dec 2026: nav-draft links (speed.html, try.html) -->
 </head>
 <body>
   <header class="nav">
-    <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="26" height="26">Better Explora</a>
+    <a class="brand" href="#top"><img src="assets/icon-2026-64.png" alt="" width="26" height="26">Better Explora</a>
     <nav class="links">
-      <a href="#compare-files" data-i18n="nav.compare"></a>
-      <a href="#demo" data-i18n="demo.kicker"></a>
-      <a href="#features" data-i18n="nav.features"></a>
-      <a href="docs.html" data-i18n="nav.docs"></a>
-      <a href="feedback.html" data-i18n="nav.feedback"></a>
-      <a href="#" data-releases-open data-i18n="nav.new"></a>
+      <a href="#see" data-i18n="nav.features">Features</a>
+      <a href="#work" data-i18n="nav.work">For your work</a>
+      <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
+      <a href="docs.html" data-i18n="nav.docs">Docs</a>
+      <a href="#" data-releases-open data-i18n="nav.new">What's new</a>
     </nav>
-    <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="vi">VI</button></div>
-    <a class="btn btn-small" href="#install" data-i18n="nav.download"></a>
+    <label class="lang"><span class="sr-only">Language</span><select data-lang-select aria-label="Language"></select></label>
+    <a class="btn btn-small" href="install.html" data-i18n="nav.download">Download free</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Menu" data-nav-toggle><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </header>
 
   <main id="top">
     <!-- Hero: one strong line in the middle, then a MacBook with the app running -->
     <section class="hero-b wrap">
       <div class="hero-sky">
-        <a class="pill" href="#" data-releases-open><span class="pill-new" data-i18n="hero.new"></span><span data-i18n="hero.pill"></span> <span data-version></span> <span aria-hidden="true">→</span></a>
-        <h1 data-i18n="hero.title"></h1>
-        <p class="lead" data-i18n="hero.sub"></p>
+        <a class="pill" href="#" data-releases-open><span class="pill-new" data-i18n="hero.new">New</span><span data-i18n="hero.pill">What's new in</span> <span data-version></span> <span aria-hidden="true">→</span></a>
+        <h1 data-i18n="hero.title">Look first, open later <br><span class="accent">Just press Space</span></h1>
+        <p class="lead" data-i18n="hero.sub">A Finder replacement for video, motion and 3D. After&nbsp;Effects, Premiere, Resolve, Lottie, Rive and PSD open without their apps.</p>
         <div class="cta-row">
-          <a class="btn" data-download><svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.7.9-.8 0-2-.9-3.2-.9-1.7 0-3.2 1-4.1 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3.1 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-3.7zM14 5.2c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg><span data-i18n="hero.download"></span></a>
-          <a class="btn btn-soft" href="#install" data-other-os></a>
+          <a class="btn" data-download><svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.7.9-.8 0-2-.9-3.2-.9-1.7 0-3.2 1-4.1 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3.1 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-3.7zM14 5.2c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg><span data-i18n="hero.download">Download for Mac</span></a>
+          <a class="btn btn-soft" href="install.html" data-other-os></a>
         </div>
         <p class="fine" data-hero-requires></p>
-        <p class="fine"><span class="soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2.3l5.7-.8v5.5H1zM7.5 1.4L15 .3V7H7.5zM1 8h5.7v5.5L1 12.7zM7.5 8H15v6.7l-7.5-1z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1c-1.7 0-2.6 1.4-2.6 3.3 0 1-.5 1.6-1.2 2.5C3.3 8 2.6 9.3 2.6 10.6c0 .5.1 1 .3 1.3-.6.3-1 .8-1 1.3 0 .9 1.2 1.3 2.5 1.6.8.2 1.4.6 2 .9.5.2 1 .3 1.6.3s1.1-.1 1.6-.3c.6-.3 1.2-.7 2-.9 1.3-.3 2.5-.7 2.5-1.6 0-.5-.4-1-1-1.3.2-.3.3-.8.3-1.3 0-1.3-.7-2.6-1.6-3.8-.7-.9-1.2-1.5-1.2-2.5C10.6 2.4 9.7 1 8 1z"/></svg><span data-i18n="req.soon"></span></span></p>
+        <p class="fine"><span class="soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2.3l5.7-.8v5.5H1zM7.5 1.4L15 .3V7H7.5zM1 8h5.7v5.5L1 12.7zM7.5 8H15v6.7l-7.5-1z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1c-1.7 0-2.6 1.4-2.6 3.3 0 1-.5 1.6-1.2 2.5C3.3 8 2.6 9.3 2.6 10.6c0 .5.1 1 .3 1.3-.6.3-1 .8-1 1.3 0 .9 1.2 1.3 2.5 1.6.8.2 1.4.6 2 .9.5.2 1 .3 1.6.3s1.1-.1 1.6-.3c.6-.3 1.2-.7 2-.9 1.3-.3 2.5-.7 2.5-1.6 0-.5-.4-1-1-1.3.2-.3.3-.8.3-1.3 0-1.3-.7-2.6-1.6-3.8-.7-.9-1.2-1.5-1.2-2.5C10.6 2.4 9.7 1 8 1z"/></svg><span data-i18n="req.soon">Windows 10 / 11 and Linux: the new version has caught up with the Mac app and is being tested.</span></span></p>
         <div class="mbp" data-macbook></div>
       </div>
     </section>
+
+    <!-- What people say (content.js quotes; hidden while the list is empty) -->
+    <section class="wrap quotes" data-quotes hidden></section>
+
+    <!-- Chapter 1: see (website review, 5 Dec: the demos in three chapters) -->
+    <div class="chapter-head wrap" id="see"><span class="chapter-n">1</span><p><b data-i18n="chap.see">See</b>. <span class="soft" data-i18n="chap.see.d">Every file opens with Space, plays on hover and sits next to its other versions.</span></p></div>
 
     <!-- Press Space: every kind of file in its own viewer, one after another (space-demo.js) -->
     <section id="space" class="wrap space-sec">
       <div class="space-head">
         <div>
-          <h2><span data-i18n="space.kicker"></span>. <span class="soft" data-i18n="space.title"></span></h2>
-          <p class="space-sub" data-i18n="space.sub"></p>
+          <h2><span data-i18n="space.kicker">Press Space on the files you work with</span>. <span class="soft" data-i18n="space.title">No other app needed.</span></h2>
           <p class="find-soon"><span class="soon-badge" data-soon="space"></span></p>
         </div>
       </div>
@@ -57,181 +73,213 @@
     </section>
 
     <section class="wrap">
-      <dl class="stats six">
-        <!-- Counted from the app (Mac 0.320): mediaindex core groups.rs, MotionFiles / WebPreview / MogrtViewer,              ModelThumbnail / ModelParsers / ThumbLoader; 24 = 6 panes a window (the app's limit) x 4 windows side by side (owner); search: the name index benchmark in HANDOFF-update.md "## 0.334" (500,000 names, 0.6 to 12 ms a key). Round down when they change. -->
-        <div><dt>200+</dt><dd data-i18n="stats.types"></dd></div>
-        <div><dt>25</dt><dd data-i18n="stats.projects"></dd></div>
-        <div><dt>24</dt><dd data-i18n="stats.panes"></dd></div>
-        <div><dt>20</dt><dd data-i18n="stats.3d"></dd></div>
-        <div><dt>&lt;&nbsp;16&nbsp;ms</dt><dd data-i18n="stats.search"></dd></div>
-        <div><dt data-i18n="stats.freeN"></dt><dd data-i18n="stats.free"></dd></div>
+      <dl class="stats">
+        <!-- Counted from the app (Mac 0.320): mediaindex core groups.rs, MotionFiles / WebPreview / MogrtViewer,              ModelThumbnail / ModelParsers / ThumbLoader; 24 = 6 panes a window (the app's limit) x 4 windows side by side (owner); search: the app's ⌘K per-key time, quality-1126/baseline/README.md:162 (300,000 names, 14.7 ms main CPU a key; same number as speed.html). Round down when they change. -->
+        <div><dt>25</dt><dd data-i18n="stats.projects">Project and template formats from 10 apps, opened with Space.</dd></div>
+        <div><dt>20</dt><dd data-i18n="stats.3d">3D formats with thumbnails.</dd></div>
+        <div><dt>&lt;&nbsp;15&nbsp;ms</dt><dd data-i18n="stats.search">Per key in ⌘K, across 300,000 file names in our test.</dd></div>
+        <div><dt>24</dt><dd data-i18n="stats.panes">Panes at once: 6 in each window, 4 windows side by side.</dd></div>
       </dl>
     </section>
 
-    <!-- Search: the ⌘K palette with its Search / Visual / Advanced tabs (search-demo.js); Visual is Pro, the rest is free -->
-    <section id="search" class="block wrap find-sec">
-      <div class="space-head find-head">
-        <div>
-          <h2><span data-i18n="find.kicker"></span>. <span class="soft" data-i18n="find.title"></span></h2>
-          <p class="space-sub" data-i18n="find.sub"></p>
-          <p class="find-soon"><span class="soon-badge" data-soon="search"></span> <span data-soon-desk="search"></span></p>
+    <!-- Hover scrub, player and transcripts: one window, three tabs (owner, 6 Dec: a shorter way to Pricing; tabs.js) -->
+    <section id="demo" class="block wrap tight tabset" data-tabs>
+      <!-- one section title above the tabs, a smaller title per tab, like #search (UI review, 6 Dec) -->
+      <h2><span data-i18n="demo.section">Video and motion</span>. <span class="soft" data-i18n="demo.head">Scrub, play, trim, read what was said.</span></h2>
+      <div class="tab-bar" role="tablist" data-i18n-label="tab.label.video">
+        <button role="tab" data-i18n="tab.scrub">Scrub</button>
+        <button role="tab" data-i18n="tab.play">Play & trim</button>
+        <button role="tab" data-i18n="tab.transcript">Transcripts</button>
+      </div>
+      <div class="tab-panel" role="tabpanel">
+        <h3 data-i18n="demo.title">Hover to scrub. <span class="soft">Video, Lottie, Rive.</span></h3>
+        <div class="demo-grid" data-demo></div>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="player">
+        <h3 data-i18n="mp.title">Play, trim, compress. <span class="soft">Queue up a whole folder.</span></h3>
+        <div class="stage-panel"><div class="vd fd" data-media-demo></div></div>
+        <div class="mp-points">
+          <div><h3>▶︎ <span data-i18n="mp.p1.t">Play queue</span></h3><p data-i18n="mp.p1.d">Drag to reorder, Repeat and Shuffle, save as a playlist, skip clips from the floating mini view.</p></div>
+          <div><h3>✂︎ <span data-i18n="mp.p2.t">Trim like QuickTime</span></h3><p data-i18n="mp.p2.d">Yellow handles on a filmstrip, frame by frame, saved as a new file.</p></div>
+          <div><h3>⇣ <span data-i18n="mp.p3.t">Compress & GIF</span></h3><p data-i18n="mp.p3.d">Presets with the size shown before you start. Make a GIF in two clicks.</p></div>
         </div>
       </div>
-      <div class="stage-panel space-panel find-panel" data-find-demo></div>
-      <div class="mp-points find-points">
-        <div><h3>⚡︎ <span data-i18n="find.p1.t"></span></h3><p data-i18n="find.p1.d"></p></div>
-        <div><h3>💬 <span data-i18n="find.p2.t"></span></h3><p data-i18n="find.p2.d"></p></div>
-        <div><h3>⌗ <span data-i18n="find.p3.t"></span></h3><p data-i18n="find.p3.d"></p></div>
-        <div><h3>🎨 <span data-i18n="find.p4.t"></span></h3><p data-i18n="find.p4.d"></p></div>
-        <div><h3>☰ <span data-i18n="find.p5.t"></span></h3><p data-i18n="find.p5.d"></p></div>
-        <div><h3>💽 <span data-i18n="find.p6.t"></span></h3><p data-i18n="find.p6.d"></p></div>
+      <div class="tab-panel" role="tabpanel">
+        <h3><span data-i18n="spot.player.t">Transcripts beside the clip.</span> <span class="soft" data-i18n="spot.player.d">Click a line to jump there.</span></h3>
+        <div class="stage-panel"><div class="vd fd" data-player-demo></div></div>
       </div>
-      <p class="sd2-ainote find-pro"><span class="pro-badge">PRO</span><span><span data-i18n="find.visual"></span> <span data-i18n="find.free"></span></span></p>
+      <!-- under all three tabs, not only Hover-scrub (owner, 6 Dec: it vanished on Play & Trim and Transcript) -->
+      <details class="formats"><summary data-i18n="demo.formats.t">Every file type it previews</summary><p data-i18n="demo.formats"><span><b>Video</b> MP4 · MOV · ProRes · HEVC · MKV · WebM · MXF · AVI · MTS / M2TS · MPEG · WMV · DV · HDV · VOB</span><span><b>Colour</b> log footage seen as Rec.709 (Pro) · LUT .cube .3dl .dat .spi1d .spi3d · DPX · OpenEXR through sRGB, Rec.709 or ACES (Pro) · OCIO configs</span><span><b>Motion</b> Lottie .json & .lottie · Rive .riv (interactive) · GIF · APNG · image sequences · Cavalry .cv · Plate .plate · Autograph .agp / .agt · Caddis · Antipixel</span><span><b>Projects</b> After Effects and Premiere: Render or Timeline in Space · Final Cut libraries · Resolve timelines · Filmora · VEGAS · .mogrt</span><span><b>3D & CAD</b> glTF / GLB · USD / USDZ · OBJ · STL · FBX · PLY · DAE · 3DS · 3MF · Rhino .3dm · LightWave · VRML · DXF · .blend · .c4d · SketchUp · AutoCAD</span><span><b>Design & print</b> PSD / PSB · Illustrator .ai · InDesign · Affinity · Figma .fig · Sketch · XD · Procreate · Krita · PDF/X · fonts incl. WOFF2</span><span><b>Sound</b> sample rate, bit depth, BPM and key · Broadcast WAV notes · Logic and GarageBand projects</span><span><b>Game & app</b> Unity · Godot · Aseprite · Spine · Xcode · .apk · .ipa</span><span><b>Archives</b> ZIP · RAR · 7Z: the picture inside that looks most like a cover</span></p></details>
+    </section>
+
+    <!-- Inside archives: Space on a ZIP shows a file inside without extracting (Mac 0.403-0.454; feature-demos.js zipDemo). Preview is Pro, the list free -->
+    <section id="zip" class="block wrap tight">
+      <h2><span data-i18n="zip.title">See inside a ZIP without unzipping it.</span> <span class="soft" data-i18n="zip.sub">Only the file you pick is read.</span></h2>
+      <div class="stage-panel reveal"><div class="vd fd zd" data-zip-demo></div></div>
+      <ul class="zip-facts"><li data-i18n="zip.p3">ZIP, RAR, 7z, TAR</li></ul>
+      <p class="sd2-ainote"><span class="pro-badge">PRO</span><span data-i18n="zip.pro">Preview inside is Pro. The file list and Extract are free.</span></p>
     </section>
 
     <!-- Compare (Pro): 2 to 9 videos or pictures in a grid on one timeline -->
-    <section id="compare-files" class="block wrap">
-      <p class="pro-kicker"><span data-i18n="cmpf.kicker"></span><span class="pro-badge">PRO</span><span class="soon-badge" data-soon="compare"></span></p>
-      <h2><span data-i18n="cmpf.title"></span> <span class="soft" data-i18n="cmpf.sub"></span></h2>
-      <p class="fine cmpf-free"><span data-i18n="cmpf.free"></span> <span data-soon-desk="compare"></span></p>
+    <section id="compare-files" class="block wrap tight">
+      <p class="pro-kicker"><span data-i18n="cmpf.kicker">Compare</span><span class="pro-badge">PRO</span><span class="soon-badge" data-soon="compare"></span></p>
+      <h2><span data-i18n="cmpf.title">Compare up to nine versions at once.</span> <span class="soft" data-i18n="cmpf.sub">One grid, one timeline.</span></h2>
       <div class="stage-panel cmpf-panel reveal"><div class="vd fd" data-compare-demo></div></div>
       <div class="mp-points cmpf-points">
-        <div><h3>▶︎ <span data-i18n="cmpf.p1.t"></span></h3><p data-i18n="cmpf.p1.d"></p></div>
-        <div><h3>◐ <span data-i18n="cmpf.p2.t"></span></h3><p data-i18n="cmpf.p2.d"></p></div>
-        <div><h3>⌃⌘C <span data-i18n="cmpf.p3.t"></span></h3><p data-i18n="cmpf.p3.d"></p></div>
+        <div><h3>▶︎ <span data-i18n="cmpf.p1.t">One timeline</span></h3><p data-i18n="cmpf.p1.d">Play, scrub and step frame by frame: every tile moves together. Big grids of 4K clips play lighter copies so they stay smooth.</p></div>
+        <div><h3>◐ <span data-i18n="cmpf.p2.t">Reference and differences</span></h3><p data-i18n="cmpf.p2.d">Click a tile to make it the reference: codec, resolution, frame rate, length and size that differ turn orange. Double-click a tile to see it big, and choose which tile you hear.</p></div>
+        <div><h3>⌃⌘C <span data-i18n="cmpf.p3.t">Open it fast</span></h3><p data-i18n="cmpf.p3.d">Select 2 to 9 videos or pictures, then right-click ▸ Compare or press ⌃⌘C. Other files in the selection are left out, and you're told how many.</p></div>
       </div>
     </section>
 
-    <!-- Hover demo -->
-    <section id="demo" class="block wrap">
-      <h2><span data-i18n="demo.title"></span> <span class="soft" data-i18n="demo.sub"></span></h2>
-      <div class="demo-grid" data-demo></div>
-      <div class="formats"><h3 data-i18n="demo.formats.t"></h3><p data-i18n="demo.formats"></p></div>
-    </section>
+    <!-- Chapter 2: find (website review, 5 Dec: the demos in three chapters) -->
+    <div class="chapter-head wrap" id="find"><span class="chapter-n">2</span><p><b data-i18n="chap.find">Find</b>. <span class="soft" data-i18n="chap.find.d">Any file by its name, by what was said in it or by what it looks like.</span></p></div>
 
-    <!-- Media player -->
-    <section id="player" class="block wrap">
-      <h2><span data-i18n="mp.title"></span> <span class="soft" data-i18n="mp.sub"></span></h2>
-      <div class="stage-panel reveal"><div class="vd fd" data-media-demo></div></div>
-      <div class="mp-points">
-        <div><h3>▶︎ <span data-i18n="mp.p1.t"></span></h3><p data-i18n="mp.p1.d"></p></div>
-        <div><h3>✂︎ <span data-i18n="mp.p2.t"></span></h3><p data-i18n="mp.p2.d"></p></div>
-        <div><h3>⇣ <span data-i18n="mp.p3.t"></span></h3><p data-i18n="mp.p3.d"></p></div>
+    <!-- Search and Ask AI: one window, two tabs (owner, 6 Dec; tabs.js). Media columns have their own section below.
+         Search is the ⌘K palette with its Search / Visual / Advanced tabs (search-demo.js); Visual and Ask AI are Pro -->
+    <section id="search" class="block wrap tight find-sec tabset" data-tabs>
+      <div class="space-head find-head">
+        <div>
+          <h2><span data-i18n="find.kicker">Search</span>. <span class="soft" data-i18n="find.title">Find any file as you type.</span></h2>
+          <p class="space-sub" data-i18n="find.sub">Press ⌘K. Names, tags and words said in your clips.</p>
+          <p class="find-soon"><span class="soon-badge" data-soon="search"></span></p>
+        </div>
+      </div>
+      <!-- Search, Visual and Advanced are the palette's own tabs in its own order, shown here so a click opens that demo;
+           Visual, in the middle, is open first (owner, 6 Dec: searching by picture is the strongest).
+           tabs.js data-panel / data-mode / data-default, search-demo.js -->
+      <div class="tab-bar" role="tablist" data-i18n-label="tab.label.find">
+        <button role="tab" data-panel="0" data-mode="search" data-dur="17300"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.6 12.6L17 17"/></svg><span data-i18n="tab.search">Search</span></button>
+        <button role="tab" data-panel="0" data-mode="visual" data-default data-dur="21700"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1.8 10S5 4.5 10 4.5 18.2 10 18.2 10 15 15.5 10 15.5 1.8 10 1.8 10z"/><circle cx="10" cy="10" r="2.6"/></svg><span data-i18n="tab.visual">Visual</span> <span class="pro-badge">PRO</span></button>
+        <button role="tab" data-panel="0" data-mode="advanced" data-dur="8500"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/><circle cx="7" cy="5.5" r="1.6"/><circle cx="13" cy="10" r="1.6"/><circle cx="8.5" cy="14.5" r="1.6"/></svg><span data-i18n="tab.advanced">Advanced</span></button>
+        <button role="tab" data-panel="1"><span data-i18n="tab.ask">Ask AI</span> <span class="pro-badge">PRO</span></button>
+      </div>
+      <div class="tab-panel" role="tabpanel" data-dur="9600">
+        <div class="stage-panel space-panel find-panel" data-find-demo></div>
+        <div class="mp-points find-points">
+          <div><h3>⚡︎ <span data-i18n="find.p1.t">Names as you type</span></h3><p data-i18n="find.p1.d">An index of every file name in your Home folder, kept on your Mac. In our tests 300,000 names answer every key in under 15 ms. Typos and missing accents still match.</p></div>
+          <div><h3>💬 <span data-i18n="find.p2.t">Spoken words</span></h3><p data-i18n="find.p2.d">Type said: to search what is said in your clips that have a transcript. Every sentence is listed with its time, and Return plays the clip from there.</p></div>
+          <div><h3>⌗ <span data-i18n="find.p3.t">Chips</span></h3><p data-i18n="find.p3.d">kind:video, ext:mov, tag:Red or in:Footage turn into chips that narrow the search. ⌘S keeps it as a Smart Folder.</p></div>
+          <div><h3>🎨 <span data-i18n="find.p4.t">Colour <span class="pro-badge">PRO</span></span></h3><p data-i18n="find.p4.d">Pick one of 12 colours, Custom… or the eyedropper, and see how much of each picture is that colour. Two colours find pictures with both. Part of the Visual tab.</p></div>
+          <div><h3>☰ <span data-i18n="find.p5.t">Advanced</span></h3><p data-i18n="find.p5.d">Size, date, ratio, frame size, rating, tags, folders and duplicates: soft chips in groups that fold, with the results counted as you change them.</p></div>
+          <div><h3>💽 <span data-i18n="find.p6.t">External drives</span></h3><p data-i18n="find.p6.d">Plug a drive in and ⌘K offers to index it. From then on its files show up as you type, and they leave the results the moment you eject it.</p></div>
+        </div>
+        <p class="sd2-ainote find-pro"><span class="pro-badge">PRO</span><span><span data-i18n="find.visual">The Visual tab: describe a picture (“dog running on the beach”), drop one, or pick a colour.</span> <span data-i18n="find.free">The rest of search is free.</span></span></p>
+      </div>
+      <div class="tab-panel" role="tabpanel">
+        <h3><span data-i18n="spot.search.t">Say it. Find it.</span> <span class="soft" data-i18n="spot.search.d">Describe the file. Ask AI fills in the search (your own API key).</span></h3>
+        <div class="stage-panel"><div class="vd fd" data-search-demo></div></div>
       </div>
     </section>
 
-    <!-- Spotlights -->
-    <section class="block wrap spots">
-      <article class="spot reveal">
-        <h3><span data-i18n="spot.player.t"></span> <span class="soft" data-i18n="spot.player.d"></span></h3>
-        <div class="stage-panel"><div class="vd fd" data-player-demo></div></div>
-      </article>
-      <article class="spot reveal">
-        <h3><span data-i18n="spot.sort.t"></span> <span class="soft" data-i18n="spot.sort.d"></span></h3>
-        <div class="stage-panel"><div class="vd fd" data-sort-demo></div></div>
-        <p class="sd2-ainote"><span class="pro-badge">PRO</span><span class="soon-badge" data-soon="ratio"></span><span><span data-i18n="srt.ratio.note"></span> <span data-soon-desk="ratio"></span></span></p>
-        <p class="sd2-ainote"><span class="pro-badge">PRO</span><span><span data-i18n="srt.ai.note"></span> <em data-soon="ai"></em>.</span></p>
-      </article>
-      <div class="spot-pair">
-        <article class="spot reveal">
-          <h3><span data-i18n="spot.bg.t"></span> <span class="soft" data-i18n="spot.bg.d"></span></h3>
-          <div class="stage-panel"><div class="vd fd" data-bg-demo></div></div>
-        </article>
-        <article class="spot reveal">
-          <h3><span data-i18n="spot.search.t"></span> <span class="soft" data-i18n="spot.search.d"></span></h3>
-          <div class="stage-panel"><div class="vd fd" data-search-demo></div></div>
-        </article>
-      </div>
+    <!-- Columns and filters (owner, 6 Dec: its own section, so the many ways to sort and filter show, with the AI column
+         as the highlight; it leads into the kinds of work). feature-demos.js sortDemo; the columns are free, AI is Pro -->
+    <section id="columns" class="block wrap tight cols-sec">
+      <h2><span data-i18n="cols.kicker">Columns and filters</span>. <span class="soft" data-i18n="cols.title">Sort by what matters in a shot.</span></h2>
+      <p class="space-sub" data-i18n="cols.sub">Duration, FPS, resolution, ratio and codec for video. Camera, lens and date taken for photos. BPM and key for sound. Sort and group by any of them; filter chips narrow the list.</p>
+      <div class="stage-panel"><div class="vd fd" data-sort-demo></div></div>
     </section>
 
-    <!-- Features -->
-    <section id="features" class="block wrap">
-      <h2><span data-i18n="feat.kicker"></span>. <span class="soft" data-i18n="feat.title"></span></h2>
-      <div class="features" data-features></div>
+    <!-- Made for your work: one card per kind of work (content.js work, main.js renderWork) -->
+    <section id="work" class="block wrap">
+      <h2><span data-i18n="work.kicker">Made for your work</span>. <span class="soft" data-i18n="work.title">The app sets itself up for your kind of work.</span></h2>
+      <p class="space-sub" data-i18n="work.sub">18 kinds to pick from. Change it any time.</p>
+      <p class="find-soon"><span class="soon-badge" data-work-soon></span></p>
+      <div class="work-grid" data-work></div>
     </section>
 
     <!-- Windows & Linux -->
     <section id="windows" class="block wrap">
-      <h2><span data-i18n="win.title"></span> <span class="soft" data-win-sub></span></h2>
+      <h2><span data-i18n="win.title">Also on Windows and Linux.</span> <span class="soft" data-win-sub></span></h2>
       <div class="win-grid" data-win-groups></div>
-      <a class="btn btn-soft win-get" href="#download" data-win-get data-i18n="win.get"></a>
+      <a class="btn btn-soft win-get" href="#download" data-win-get data-i18n="win.get">Get the Windows / Linux beta</a>
     </section>
 
-    <!-- Compare -->
-    <section id="compare" class="block wrap narrow">
-      <h2 data-i18n="cmp.title"></h2>
+
+
+    <!-- Pricing: Free and Pro (FREE-PRO-TABLE.md; price from the app's ProLicense / ForStudios). content.js pro.checkout empty = store not open -->
+    <section id="pricing" class="block wrap">
+      <h2><span data-i18n="price.kicker">Pricing</span>. <span class="soft" data-i18n="price.title">Free to use. Pro does the heavy lifting.</span></h2>
+      <div class="price-grid">
+        <article class="price-card price-card--free">
+          <h3 data-i18n="price.free.name">Free</h3>
+          <p class="price-amount"><b data-i18n="price.free.price">$0</b></p>
+          <p class="fine" data-i18n="price.free.note">No account, no ads.</p>
+          <ul data-i18n="price.free.list"><li>Space on video, photo RAW, PSD, PDF, fonts and 3D</li><li>After Effects, Premiere, Resolve and Rive: Render in Space</li><li>Hover-scrub video, Lottie and GIF</li><li>⌘K search: names, spoken words, Advanced Search</li><li>Player, Trim, Compress, GIF, Batch Rename</li><li>Import from Card, Find Duplicates, 5 transcripts a month</li></ul>
+          <a class="btn btn-soft" data-download><span data-i18n="price.download">Download free</span></a>
+        </article>
+        <article class="price-card price-card--pro">
+          <h3 data-i18n="price.pro.name">Pro</h3>
+          <p class="price-amount"><b data-i18n="price.pro.price">$15</b> <span data-i18n="price.pro.per">once</span></p>
+          <p class="price-note" data-i18n="price.pro.note">No subscription. Yours to keep on 3 computers: Mac, Windows, Linux. Free updates for 1 year.</p>
+          <p class="price-plus" data-i18n="price.pro.plus">Everything in Free, plus:</p>
+          <ul class="price-checks" data-i18n="price.pro.list"><li>Timelines for After Effects, Premiere, Resolve and Rive</li><li>Compare 2 to 9 versions on one timeline</li><li>Search by colour or by picture, Find Similar</li><li>Preview any file inside a ZIP, RAR or 7z</li><li>Unlimited transcripts, batches, playlists, every Reframe size</li><li>Ask AI and AI Review (your own API key), Made with AI column, burned-in subtitles</li></ul>
+          <div class="price-buy">
+            <a class="btn btn-pro" data-buy-pro><span data-i18n="price.buy">Buy Pro</span> · <span data-i18n="price.pro.price">$15</span></a>
+            <span class="buy-note"><span class="price-soon" data-buy-soon data-i18n="price.soon">The store opens with the release.</span><span class="buy-trial" data-i18n="price.trial">Try Pro free for 14 days in the app.</span><span class="buy-refund" data-i18n="price.refund">30-day refund, no questions asked.</span></span>
+          </div>
+          <p class="fine buy-legal" data-buy-legal hidden><span data-i18n="price.legal">Polar handles payment, tax and invoices as our merchant of record.</span> <a data-privacy-link data-i18n="price.privacy">Privacy Policy</a></p>
+        </article>
+      </div>
+      <p class="price-more"><span class="fine"><span data-i18n="price.team">Team: one key for 15 computers, $60.</span> <a class="btn btn-soft btn-small" data-buy-team data-i18n="price.buy.team">Buy Team</a></span> <a class="price-detail" href="pricing.html"><span data-i18n="price.detail">Compare Free and Pro in detail</span> <span aria-hidden="true">→</span></a></p>
+    </section>
+
+    <!-- Compare with Finder: after Pricing, so the price comes sooner (owner, 6 Dec); the nav's "vs Finder" still jumps here -->
+    <section id="compare" class="block wrap">
+      <h2 data-i18n="cmp.title">Better Explora and Finder</h2>
       <table class="compare">
-        <thead><tr><th></th><th class="bf"><img src="assets/icon.png" alt="" width="24" height="24">Better Explora</th><th>Finder</th></tr></thead>
+        <thead><tr><th></th><th class="bf"><img src="assets/icon-2026-64.png" alt="" width="24" height="24">Better Explora</th><th>Finder</th></tr></thead>
         <tbody data-compare></tbody>
       </table>
     </section>
 
-
-    <!-- Install -->
-    <section id="install" class="block wrap narrow">
-      <h2><span data-i18n="install.kicker"></span>. <span class="soft" data-i18n="install.title"></span></h2>
-      <div class="download-card">
-        <img src="assets/icon.png" alt="" width="56" height="56">
-        <div><strong>Better Explora <span data-version></span></strong><span class="fine" data-requires></span><span class="fine"><span class="soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2.3l5.7-.8v5.5H1zM7.5 1.4L15 .3V7H7.5zM1 8h5.7v5.5L1 12.7zM7.5 8H15v6.7l-7.5-1z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1c-1.7 0-2.6 1.4-2.6 3.3 0 1-.5 1.6-1.2 2.5C3.3 8 2.6 9.3 2.6 10.6c0 .5.1 1 .3 1.3-.6.3-1 .8-1 1.3 0 .9 1.2 1.3 2.5 1.6.8.2 1.4.6 2 .9.5.2 1 .3 1.6.3s1.1-.1 1.6-.3c.6-.3 1.2-.7 2-.9 1.3-.3 2.5-.7 2.5-1.6 0-.5-.4-1-1-1.3.2-.3.3-.8.3-1.3 0-1.3-.7-2.6-1.6-3.8-.7-.9-1.2-1.5-1.2-2.5C10.6 2.4 9.7 1 8 1z"/></svg><span data-i18n="req.soon"></span></span></span></div>
-        <a class="btn" data-download><span data-i18n="hero.download"></span></a>
+    <!-- FAQ: title and help line on the left, the questions on the right (one grid with the table and the price cards) -->
+    <section id="faq" class="block wrap faq-sec">
+      <!-- no "What's free and what's Pro?" here: Pricing just above says it (owner, 6 Dec: repeats) -->
+      <div class="faq-head"><h2 data-i18n="faq.title">Questions</h2><p class="fine" data-i18n="faq.more">Something else? Ask on <a href="https://discord.gg/WwqzCSWnWw">Discord</a> or open a <a href="https://github.com/gmttuts/better-finder/issues">GitHub issue</a>.</p></div>
+      <div class="faq">
+        <details><summary data-i18n="faq.inst.q">How do I install it?</summary><p data-i18n="faq.inst.a">Open the .dmg and drag Better Explora into Applications. Better Explora isn't notarized by Apple yet, so macOS asks you to allow it once. <a href="install.html">Step by step, and the Windows and Linux downloads</a>.</p></details>
+        <details><summary data-i18n="faq.2.q">Is my data sent anywhere?</summary><p data-i18n="faq.2.a">No. Indexing, thumbnails and on-device transcripts stay on your Mac. Cloud transcription and AI features only run if you add your own API key, and Settings ▸ AI says exactly what is sent.</p></details>
+        <details><summary data-i18n="faq.1.q">Does it replace Finder completely?</summary><p data-i18n="faq.1.a">It can. Set it as your default file browser in Settings ▸ Windows & Tabs, and “Show in Finder” from other apps opens Better Explora. Right-click ▸ Open in macOS Finder whenever you need the real one.</p></details>
+        <details><summary data-i18n="faq.6.q">Is there a Windows or Linux version?</summary><p data-i18n="faq.6.a">Yes, for Windows 10 / 11 and Linux, and it's being tested now. A few things that depend on macOS work another way there; the Docs list them.</p></details>
+        <!-- trial, Team and refund: the same answers as pricing.html's "About Pro" (owner picked them, 6 Dec) -->
+        <details><summary data-i18n="pp.q1.q">Can I try Pro first?</summary><p data-i18n="pp.q1.a">Yes, for 14 days, from the app.</p></details>
+        <details><summary data-i18n="pp.q4.q">For a team?</summary><p data-i18n="pp.q4.a">Team: one license key for 15 computers, $60.</p></details>
+        <details><summary data-i18n="pp.q5.q">Can I get a refund?</summary><p data-i18n="pp.q5.a">Yes, within 30 days of buying, no questions asked. Write to hello@dezi.gallery with your order email, and the license key is turned off once the money is back.</p></details>
+        <details><summary data-i18n="faq.3.q">How do I update?</summary><p data-i18n="faq.3.a">When the update channel is on (Settings ▸ Updates says so), the app tells you about a new version at most once a day; click Download… Then open the new .dmg and drag the app into Applications (choose Replace). Your settings are kept. macOS may block the new version once, like the first install.</p></details>
+        <details><summary data-i18n="faq.4.q">How do I remove it?</summary><p data-i18n="faq.4.a">Delete the app from Applications, then the folder ~/.mediaindex (index and thumbnail cache).</p></details>
       </div>
-      <ol class="steps">
-        <li><h3 data-i18n="install.1.t"></h3><p data-i18n="install.1.d"></p></li>
-        <li>
-          <h3 data-i18n="install.2.t"></h3><p data-i18n="install.2.d"></p>
-          <p class="fine" data-i18n="install.2.x"></p>
-          <div class="code"><code>xattr -dr com.apple.quarantine "/Applications/Better Explora.app"</code><button data-copy data-i18n="install.copy"></button></div>
-        </li>
-        <li>
-          <h3 data-i18n="install.3.t"></h3><p data-i18n="install.3.d"></p>
-          <div class="code"><code>brew install ffmpeg</code><button data-copy data-i18n="install.copy"></button></div>
-          <div class="code"><code>brew install whisper-cpp</code><button data-copy data-i18n="install.copy"></button></div>
-        </li>
-      </ol>
-      <p class="warn">⚠️ <span data-i18n="install.warn"></span></p>
     </section>
 
-    <!-- FAQ -->
-    <section class="block wrap narrow">
-      <h2 data-i18n="faq.title"></h2>
-      <div class="faq">
-        <details><summary data-i18n="faq.1.q"></summary><p data-i18n="faq.1.a"></p></details>
-        <details><summary data-i18n="faq.2.q"></summary><p data-i18n="faq.2.a"></p></details>
-        <details><summary data-i18n="faq.3.q"></summary><p data-i18n="faq.3.a"></p></details>
-        <details><summary data-i18n="faq.4.q"></summary><p data-i18n="faq.4.a"></p></details>
-        <details><summary data-i18n="faq.6.q"></summary><p data-i18n="faq.6.a"></p></details>
-        <details><summary data-i18n="faq.7.q"></summary><p data-i18n="faq.7.a"></p></details>
-        <details><summary data-i18n="faq.8.q"></summary><p data-i18n="faq.8.a"></p></details>
-        <details><summary data-i18n="faq.9.q"></summary><p data-i18n="faq.9.a"></p></details>
-        <details><summary data-i18n="faq.10.q"></summary><p data-i18n="faq.10.a"></p></details>
-        <details><summary data-i18n="faq.11.q"></summary><p data-i18n="faq.11.a"></p></details>
-        <details><summary data-i18n="faq.5.q"></summary><p data-i18n="faq.5.a"></p></details>
+    <!-- Closing scene: only Space. The icon presses the key in the title and each press throws a viewer out of it (space-finale.js) -->
+    <section class="block wrap end-cta end-show" data-space-show>
+      <div class="es-stage" aria-hidden="true"></div>
+      <h2 data-i18n="end.title" data-space-key>Press Space on your own files.</h2>
+      <p class="es-hint" data-i18n="end.hint">Video, photo RAW, PSD, 3D, code and PDF.</p>
+      <div class="cta-row">
+        <a class="btn" data-download><span data-i18n="hero.download">Download for Mac</span></a>
+        <a class="btn btn-soft" href="install.html" data-other-os></a>
       </div>
+      <!-- Free vs Pro is a small link: the second button is for Windows / Linux, like the hero (owner, 6 Dec) -->
+      <p class="end-plans"><a href="pricing.html"><span data-i18n="price.detail">Compare Free and Pro in detail</span> →</a></p>
+      <p class="hero-trust" data-i18n="hero.trust">Free · no account, no ads · indexing and thumbnails stay on your Mac</p>
     </section>
   </main>
 
-  <footer class="footer wrap">
-    <div class="foot-brand"><img src="assets/icon.png" alt="" width="40" height="40"><span data-i18n="footer.made"></span></div>
-    <nav>
-      <a href="#install" data-i18n="nav.download"></a>
-      <a href="#" data-releases-open data-i18n="nav.new"></a>
-      <a href="docs.html" data-i18n="nav.docs"></a>
-      <a href="feedback.html" data-i18n="nav.feedback"></a>
-    </nav>
-    <span class="fine">© <span data-year></span> Better Explora (formerly Better Finder)</span>
-    <p class="foot-support" id="support"><span data-i18n="support.line"></span> <button type="button" class="foot-btn" data-support="bmc">☕ <span data-i18n="support.bmc"></span></button><button type="button" class="foot-btn" data-support="momo"><span class="momo-dot">M</span><span data-i18n="support.momo"></span></button></p>
+  <footer class="footer wrap" data-site-foot>
+    <div class="foot-bottom"><span class="fine">© <span data-year></span> Better&nbsp;Explora</span></div>
   </footer>
 
   <dialog class="support-modal" data-support-modal>
     <button class="x" data-close aria-label="Close">×</button>
     <h3 data-support-title></h3>
-    <p class="fine" data-i18n="support.scan"></p>
+    <p class="fine" data-i18n="support.scan">Scan with your phone</p>
     <div class="qr-row" data-support-qr></div>
-    <p class="fine" data-i18n="support.thanks"></p>
+    <p class="fine" data-i18n="support.thanks">Thank you, it means a lot.</p>
   </dialog>
 
   <dialog class="rel-modal" data-releases-modal>
-    <header><div><h3 data-i18n="new.title"></h3><p class="fine"><span data-i18n="new.sub"></span> <span data-i18n="new.note"></span></p></div>
+    <header><div><h3 data-i18n="new.title">Release notes</h3><p class="fine"><span data-i18n="new.sub">Every version up to the one you can download, and the ones made since, folded at the top.</span> <span data-i18n="new.note"></span></p></div>
       <button class="x" data-close aria-label="Close">×</button></header>
     <ol class="releases" data-releases></ol>
   </dialog>
@@ -243,5 +291,8 @@
   <script src="space-demo.js"></script>
   <script src="search-demo.js"></script>
   <script src="feature-demos.js"></script>
+  <script src="tabs.js"></script>
+  <script src="work-demo.js"></script>
+  <script src="space-finale.js"></script>
 </body>
 </html>

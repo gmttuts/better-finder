@@ -6,11 +6,17 @@
   const BF = window.BF;
   const $ = (sel, root) => root.querySelector(sel);
   const $$ = (sel, root) => [...root.querySelectorAll(sel)];
+  // Reduced motion: the tours that run by themselves stay still (the demos still answer clicks)
+  const STILL = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
   const thumbStyle = (f) => (f.thumb ? `background-image:url('${f.thumb}')` : `--h:${f.hue}`);
   const chrome = (title, extra = "") => `<div class="vd-chrome"><i></i><i></i><i></i><span class="vd-title">${title}</span>${extra}</div>`;
+  // A click marks the demo touched (its tour stops); left alone for a while it runs again (BF.idle)
   const whenVisible = (el, on, off) => {
-    if (!("IntersectionObserver" in window)) return on();
-    new IntersectionObserver(([e]) => (e.isIntersecting ? on() : off && off()), { threshold: 0.25 }).observe(el);
+    if (!("IntersectionObserver" in window)) return (on(), () => {});
+    let seen = false;
+    new IntersectionObserver(([e]) => ((seen = e.isIntersecting) ? on() : off && off()), { threshold: 0.25 }).observe(el);
+    // returned: starts the wait for controls outside the demo (the Compare examples under its window)
+    return BF.idle(el, () => { if (el.dataset.touched !== "1") return; delete el.dataset.touched; if (seen) on(); });
   };
   const tc = (s) => {
     const f = Math.floor((s % 1) * 24);
@@ -23,7 +29,7 @@
     box.innerHTML = `${chrome("Sunset_Timelapse.mp4")}
       <div class="pd-body">
         <div class="pd-video">
-          <video src="assets/demo/sunset.mp4" muted loop playsinline preload="auto"></video>
+          <video src="assets/demo/hd/sunset.mp4" muted loop playsinline preload="metadata"></video>
           <div class="pd-ctrl">
             <button class="pd-play" aria-label="Play / pause"><svg viewBox="0 0 24 24"><path class="i-pause" d="M7 5h3v14H7zM14 5h3v14h-3z"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button>
             <button class="pd-step" data-step="-1" aria-label="Previous frame">‹</button>
@@ -99,7 +105,7 @@
     box.innerHTML = `${chrome("Motion Library")}
       <div class="bd-body">
         <div class="bd-folder">
-          <div class="bd-bg"><div class="bd-grad"></div><video src="assets/demo/sunset.mp4" muted loop playsinline preload="none"></video><div class="bd-lottie"></div></div>
+          <div class="bd-bg"><div class="bd-grad"></div><video src="assets/demo/hd/sunset.mp4" muted loop playsinline preload="none"></video><div class="bd-lottie"></div></div>
           <div class="bd-grid">${files.map((f) => `<div class="bd-tile"><div class="vd-th" style="${thumbStyle(f)}">${f.badge ? `<em>${f.badge}</em>` : ""}</div><span>${f.name}</span></div>`).join("")}</div>
         </div>
         <aside class="bd-panel">
@@ -141,7 +147,7 @@
     render();
     whenVisible(box, () => {
       if (mode === "video") video.play().catch(() => {});
-      if (!auto && box.dataset.touched !== "1") auto = setInterval(() => set(MODES[(MODES.indexOf(mode) + 1) % 3]), 3200);
+      if (!auto && !STILL && box.dataset.touched !== "1") auto = setInterval(() => set(MODES[(MODES.indexOf(mode) + 1) % 3]), 3200);
     }, () => { stop(); video.pause(); });
     box.addEventListener("pointerdown", () => { box.dataset.touched = "1"; stop(); });
   }
@@ -393,7 +399,7 @@
     requestAnimationFrame(tick);
     whenVisible(box, () => {
       v.play().catch(() => {});
-      if (!tour && box.dataset.touched !== "1") tour = setInterval(() => TOUR[step++ % TOUR.length](), 2300);
+      if (!tour && !STILL && box.dataset.touched !== "1") tour = setInterval(() => TOUR[step++ % TOUR.length](), 2300);
     }, () => { v.pause(); stopTour(); });
   }
 
@@ -410,7 +416,7 @@
     const files = S.sortDemo.map((f) => ({ ...f, ar: ratioOf(f.res) }));
     const still = (f) => !f.fps;
     const arIcon = (f) => { const k = 14 / Math.max(f.ar.r, 1 / f.ar.r); return `<span class="sd2-ar"><i style="width:${(k * Math.max(f.ar.r, 1)).toFixed(1)}px;height:${(k * Math.max(1 / f.ar.r, 1)).toFixed(1)}px"></i></span>`; };
-    // "Made with AI?" (Pro): the column sorts and groups by the answer (Yes, Partly, Maybe, then no sign), like the app.
+    // "Made with AI?" (Pro): the column sorts by the answer (Yes, Partly, Maybe, then no sign), like the app.
     const AIRANK = { yes: 0, partly: 1, maybe: 2, "": 3 };
     const aiWord = { yes: "Yes", partly: "Partly", maybe: "Maybe" };
     const aiPill = (f) => (f.ai ? `<em class="ai-pill t-${f.ai}" title="${(f.why[BF.lang] || f.why.en).replace(/"/g, "&quot;")}">${f.tool || aiWord[f.ai]}</em>` : "");
@@ -428,24 +434,49 @@
     // Group By: groups in a fixed order (ratio: tallest first, so the 9:16 / 4:5 / 1:1 social cuts lead; codec: A to Z).
     const GROUPS = [
       { k: "none" },
-      { k: "ai", label: "AI", pro: true, of: (f) => BF.t(`srt.aig.${f.ai || "none"}`), order: (f) => AIRANK[f.ai || ""] },
       { k: "ratio", label: "Ratio", of: (f) => f.ar.label, order: (f) => f.ar.r },
       { k: "codec", label: "Codec", of: (f) => f.codec, order: (f) => f.codec },
     ];
     const RH = 30, GH = 26;
     box.innerHTML = `${chrome("Footage")}
       <div class="sd2-body">
-        <div class="sd2-tools"><button class="sd2-aif" data-aif><span class="sd2-spark">✦</span>AI<span class="sd2-aif-l"></span>${pro}</button><span class="sd2-sep"></span><span data-k="srt.group"></span>${GROUPS.map((g) => `<button data-group="${g.k}">${g.label ? g.label : `<span data-k="srt.none"></span>`}${g.pro ? pro : ""}</button>`).join("")}</div>
         <div class="sd2-head">${COLS.map((col) => `<button data-col="${col.k}" class="c-${col.k}${col.num ? " num" : ""}">${col.label}${col.pro ? pro : ""}<i></i></button>`).join("")}</div>
         <div class="sd2-scroll" style="height:${files.length * RH + 8}px"><div class="sd2-rows">${files.map((f, i) => `
           <div class="sd2-row" data-i="${i}">${COLS.map((col) => `<span class="c-${col.k}${col.num ? " num" : ""}">${col.k === "name" ? `<span class="vd-th" style="background-image:url('${f.thumb}')"></span>` : ""}${col.show(f)}</span>`).join("")}</div>`).join("")}</div></div>
+        <div class="sd2-set" aria-hidden="true" inert></div>
         <div class="sd2-status"></div>
       </div>`;
     const rowsBox = $(".sd2-rows", box), rows = $$(".sd2-row", box);
-    let key = "name", dir = 1, group = "none", tour = null, step = 0, aiFilter = "all";
-    // The AI filter chip, like the app's: All Files, Made with AI (Yes, Partly or Maybe), Not Made with AI.
-    const AIF = ["all", "ai", "not"];
-    const passes = (f) => aiFilter === "all" || (aiFilter === "ai") === !!f.ai;
+    const title = $(".vd-title", box), setBox = $(".sd2-set", box);
+    // Other kinds of work flip past first (S.sortSets: photos, sound, print, broadcast), each with its own columns, laid over the
+    // table; then the Footage table comes back and the tour ends on AI. No workspace buttons: the columns are the hint.
+    function showSet(n) {
+      const set = S.sortSets[n];
+      const W = box.clientWidth, fit = W > 860 ? 7 : W > 680 ? 5 : W > 480 ? 4 : 3;
+      // narrow windows keep Name, the sorted column and the first few others
+      const all = set.cols.map((c, i) => ({ label: c[0], w: c[1], num: !!c[2], i }));
+      const cols = [all[0], all[set.sort], ...all.filter((c) => c.i && c.i !== set.sort)].slice(0, fit).sort((a, b) => a.i - b.i);
+      const grid = `grid-template-columns:minmax(0,${cols[0].w}fr) ${cols.slice(1).map((c) => c.w + "fr").join(" ")}`;
+      const cls = (c) => `${c.num ? "num" : ""}${c.i === set.sort ? " hot" : ""}`;
+      // phones drop the time from dates ("4 Dec 2026, 06:12" → "4 Dec 2026"), so the column is not cut off
+      const val = (v) => (fit <= 3 ? String(v).replace(/^(\d{1,2} \w{3} \d{4}), \d\d:\d\d$/, "$1") : v);
+      setBox.innerHTML = `<div class="sd2-head" style="${grid}">${cols.map((c) => `<button tabindex="-1" class="${cls(c)}${c.i === set.sort ? " on" : ""}">${c.label}<i>${c.i === set.sort ? (set.dir > 0 ? "▲" : "▼") : ""}</i></button>`).join("")}</div>
+        <div class="sd2-setrows">${set.rows.map((r, y) => `<div class="sd2-row${y % 2 ? " odd" : ""}" style="${grid};--d:${y * 35}ms">${cols.map((c) => c.i === 0
+          ? `<span class="c-name">${r[1] ? `<span class="vd-th" style="background-image:url('${r[1]}')"></span>` : `<span class="vd-th sd2-wave"></span>`}${r[0]}</span>`
+          : `<span class="${cls(c)}">${val(r[c.i + 1])}</span>`).join("")}</div>`).join("")}</div>`;
+      setBox.style.top = $(".sd2-head", box).offsetTop + "px";
+      setBox.style.bottom = $(".sd2-status", box).offsetHeight + "px";
+      box.classList.add("in-set");
+      title.textContent = set.title;
+      $(".sd2-status", box).textContent = BF.t("srt.items").replace("{n}", set.rows.length).replace("{col}", set.cols[set.sort][0]);
+    }
+    function hideSet() {
+      if (!box.classList.contains("in-set")) return;
+      box.classList.remove("in-set");
+      title.textContent = "Footage";
+    }
+    // No AI chip or Group By bar here: the columns carry the demo (owner, 6 Dec); the tour still groups by Ratio.
+    let key = "name", dir = 1, group = "none", tour = null, step = 0;
     function sort(k, d) {
       key = k; dir = d;
       const col = COLS.find((x) => x.k === k), g = GROUPS.find((x) => x.k === group);
@@ -461,12 +492,10 @@
       // Rows move to their new place; with Group By on, a header line opens above each group.
       $$(".sd2-ghead", rowsBox).forEach((el) => el.remove());
       let y = 0, last = null, groups = 0;
-      const shown = order.filter((i) => passes(files[i]));
-      rows.forEach((r, i) => { r.classList.toggle("out", !passes(files[i])); $(".c-ai", r).innerHTML = aiPill(files[i]); });
-      shown.forEach((i, pos) => {
+      order.forEach((i, pos) => {
         if (g.of && g.of(files[i]) !== last) {
           last = g.of(files[i]); groups++;
-          const n = files.filter((f) => passes(f) && g.of(f) === last).length;
+          const n = files.filter((f) => g.of(f) === last).length;
           rowsBox.insertAdjacentHTML("beforeend", `<div class="sd2-ghead" style="transform:translateY(${y}px)">${g.k === "ratio" ? arIcon(files[i]) : ""}<b>${last}</b><span>${n}</span></div>`);
           y += GH;
         }
@@ -476,35 +505,38 @@
       });
       rowsBox.style.height = y + "px";
       $$("[data-col]", box).forEach((b) => { b.classList.toggle("on", b.dataset.col === k); b.querySelector("i").textContent = b.dataset.col === k ? (d > 0 ? "▲" : "▼") : ""; });
-      $$("[data-group]", box).forEach((b) => b.classList.toggle("on", b.dataset.group === group));
       box.dataset.sorted = k;
       box.dataset.grouped = group;
-      const aif = $("[data-aif]", box);
-      aif.classList.toggle("on", aiFilter !== "all");
-      $(".sd2-aif-l", box).textContent = aiFilter === "all" ? "" : ": " + BF.t(`srt.aif.${aiFilter}`);
-      $(".sd2-status", box).textContent = aiFilter !== "all"
-        ? BF.t("srt.shown").replace("{k}", shown.length).replace("{n}", files.length).replace("{f}", BF.t(`srt.aif.${aiFilter}`)).replace("{col}", col.label)
-        : (g.of ? BF.t("srt.grouped").replace("{g}", groups).replace("{by}", g.label) : BF.t("srt.items")).replace("{n}", files.length).replace("{col}", col.label);
+      $(".sd2-status", box).textContent = (g.of ? BF.t("srt.grouped").replace("{g}", groups).replace("{by}", g.label) : BF.t("srt.items")).replace("{n}", files.length).replace("{col}", col.label);
     }
-    const stopTour = (e) => { if (e.isTrusted) { clearInterval(tour); tour = null; box.dataset.touched = "1"; } };
+    const stopTour = (e) => { if (e.isTrusted) { clearTimeout(tour); tour = null; hideSet(); box.dataset.touched = "1"; } };
     $$("[data-col]", box).forEach((b) => b.addEventListener("click", (e) => {
       stopTour(e);
       const k = b.dataset.col;
       sort(k, k === key ? -dir : COLS.find((x) => x.k === k).num ? -1 : 1);
     }));
-    $$("[data-group]", box).forEach((b) => b.addEventListener("click", (e) => { stopTour(e); setGroup(b.dataset.group); sort(key, dir); }));
-    $("[data-aif]", box).addEventListener("click", (e) => { stopTour(e); aiFilter = AIF[(AIF.indexOf(aiFilter) + 1) % AIF.length]; $(".sd2-scroll", box).scrollTop = 0; sort(key, dir); });
     // The list keeps the window's height (no page jump); groups that don't fit scroll inside it, like in the app.
     const setGroup = (g) => { if (g !== group) $(".sd2-scroll", box).scrollTop = 0; group = g; };
-    const TOUR = [["ai", 1], ["name", 1, "ai"], ["name", 1, "none", "ai"], ["fps", -1], ["res", -1], ["ratio", -1], ["name", 1, "ratio"], ["size", -1, "ratio"], ["codec", 1], ["dur", -1], ["name", 1]];
+    // [set] flips quickly through another kind of work; [col, dir, group, ms] is a step on the Footage table.
+    // The cycle opens fast on the other sets, slows down on video columns and ends sorted by AI, held a moment before it
+    // starts again (owner, 6 Dec: no Name step after AI).
+    const TOUR = [[0], [1], [2], [3], ["fps", -1, "none", 1900], ["ratio", -1, "ratio", 2300], ["ai", 1, "none", 4200]];
+    const SET_MS = 1400;
+    function tick() {
+      const [k, d, g, ms] = TOUR[step++ % TOUR.length];
+      if (typeof k === "number") showSet(k);
+      else { hideSet(); setGroup(g || "none"); sort(k, d); }
+      tour = setTimeout(tick, typeof k === "number" ? SET_MS : ms);
+    }
     document.addEventListener("langchange", () => {
       $$("[data-k]", box).forEach((el) => (el.textContent = BF.t(el.dataset.k)));
-      sort(key, dir);
+      if (box.classList.contains("in-set")) showSet((step - 1) % TOUR.length);
+      else sort(key, dir);
     });
     $$("[data-k]", box).forEach((el) => (el.textContent = BF.t(el.dataset.k)));
     sort("name", 1);
-    whenVisible(box, () => { if (!tour && box.dataset.touched !== "1") tour = setInterval(() => { const [k, d, g, f] = TOUR[step++ % TOUR.length]; setGroup(g || "none"); aiFilter = f || "all"; sort(k, d); }, 2200); },
-      () => { clearInterval(tour); tour = null; });
+    whenVisible(box, () => { if (!tour && !STILL && box.dataset.touched !== "1") tour = setTimeout(tick, 1200); },
+      () => { clearTimeout(tour); tour = null; });
   }
 
   // ======================= Filter chips + colour tags =======================
@@ -571,7 +603,7 @@
     new ResizeObserver(() => layout()).observe(stage);
     document.addEventListener("langchange", render);
     render();
-    whenVisible(box, () => { if (!auto && box.dataset.touched !== "1") auto = setInterval(() => TOUR[step++ % TOUR.length](), 2000); }, stop);
+    whenVisible(box, () => { if (!auto && !STILL && box.dataset.touched !== "1") auto = setInterval(() => TOUR[step++ % TOUR.length](), 2000); }, stop);
     box.addEventListener("pointerdown", () => { box.dataset.touched = "1"; stop(); box.classList.remove("multi"); });
   }
 
@@ -580,75 +612,54 @@
   // that differ from any shown tile), double-click = one tile big, sound per tile, Wipe only with 2 files.
   // Every tile draws the same scene at the same moment (one clock), so the tiles really play together.
   const DUR = 12;   // seconds in one loop of the "clip"
-  const SCENES = {
-    day:    { sky: ["#2f7fd8", "#a8d8ff"], body: "sun",  by: 0.2,  bc: "#fff4c2", glow: "rgba(255,236,170,.55)", cloud: "rgba(255,255,255,.92)", hills: ["#8cc276", "#5a9c52", "#336f3a"], road: "#59606a", stars: 0, lights: 0 },
-    night:  { sky: ["#040817", "#1a2a58"], body: "moon", by: 0.2,  bc: "#eef2ff", glow: "rgba(190,210,255,.28)", cloud: "rgba(120,140,200,.22)", hills: ["#1e2c50", "#15203d", "#0b1327"], road: "#141924", stars: 1, lights: 1 },
-    dusk:   { sky: ["#2a2b62", "#f28a5b"], body: "sun",  by: 0.62, bc: "#ffd27a", glow: "rgba(255,140,80,.55)",  cloud: "rgba(255,180,150,.55)", hills: ["#5e4569", "#40304f", "#261c33"], road: "#2c2533", stars: 0.35, lights: 1 },
-    dawn:   { sky: ["#6f9fd6", "#ffd4ae"], body: "sun",  by: 0.56, bc: "#fff0cf", glow: "rgba(255,210,170,.6)",  cloud: "rgba(255,236,226,.8)",  hills: ["#a3b98f", "#77966d", "#4d6e4c"], road: "#6a6a72", stars: 0, lights: 0 },
-    golden: { sky: ["#f2a65a", "#ffe3a1"], body: "sun",  by: 0.45, bc: "#fff1c4", glow: "rgba(255,200,110,.6)",  cloud: "rgba(255,240,215,.8)",  hills: ["#c3a05c", "#97793d", "#5f4b26"], road: "#6e5d47", stars: 0, lights: 0 },
-    fog:    { sky: ["#9fb3c4", "#dfe6ec"], body: "sun",  by: 0.24, bc: "#ffffff", glow: "rgba(255,255,255,.4)",  cloud: "rgba(255,255,255,.7)",  hills: ["#a9b9a8", "#8ea38f", "#6f8a73"], road: "#7d848c", stars: 0, lights: 0, fog: 0.5 },
-  };
-  const STARS = Array.from({ length: 60 }, (_, i) => [((i * 97) % 100) / 100, ((i * 53) % 47) / 100, (i * 1.7) % 6.28]);
-  function drawScene(g, w, h, t, s) {
-    const p = t / DUR, sky = g.createLinearGradient(0, 0, 0, h * 0.75);
-    sky.addColorStop(0, s.sky[0]); sky.addColorStop(1, s.sky[1]);
-    g.fillStyle = sky; g.fillRect(0, 0, w, h);
-    if (s.stars) STARS.forEach(([x, y, ph]) => {
-      g.globalAlpha = s.stars * (0.35 + 0.65 * Math.abs(Math.sin(t * 1.6 + ph)));
-      g.fillStyle = "#fff"; g.fillRect(x * w, y * h, Math.max(1, w / 420), Math.max(1, w / 420));
-    });
-    g.globalAlpha = 1;
-    // Sun or moon: drifts slowly across the sky over the loop.
-    const bx = w * (0.2 + 0.6 * p), by = h * (s.by + 0.04 * Math.sin(p * Math.PI)), r = h * 0.075;
-    const glow = g.createRadialGradient(bx, by, r * 0.6, bx, by, r * 3.2);
-    glow.addColorStop(0, s.glow); glow.addColorStop(1, "rgba(0,0,0,0)");
-    g.fillStyle = glow; g.fillRect(bx - r * 3.2, by - r * 3.2, r * 6.4, r * 6.4);
-    g.fillStyle = s.bc; g.beginPath(); g.arc(bx, by, r, 0, 7); g.fill();
-    if (s.body === "moon") {   // a few soft craters
-      g.fillStyle = "rgba(160,170,200,.35)";
-      [[-0.3, -0.2, 0.22], [0.25, 0.1, 0.16], [-0.05, 0.4, 0.12]].forEach(([dx, dy, k]) => { g.beginPath(); g.arc(bx + dx * r, by + dy * r, k * r, 0, 7); g.fill(); });
-    }
-    // Clouds drift right.
-    g.fillStyle = s.cloud;
-    [[0.1, 0.16, 1], [0.55, 0.1, 0.8], [0.85, 0.28, 0.6]].forEach(([x0, y, k], i) => {
-      const x = (((x0 + p * (0.5 + i * 0.25)) % 1.3) - 0.15) * w, cy = y * h, cr = h * 0.05 * k;
-      g.beginPath(); g.arc(x, cy, cr, 0, 7); g.arc(x + cr * 1.1, cy - cr * 0.4, cr * 1.2, 0, 7); g.arc(x + cr * 2.3, cy, cr * 0.9, 0, 7); g.fill();
-    });
-    // Hills, back to front.
-    s.hills.forEach((col, i) => {
-      const base = h * (0.55 + i * 0.1), amp = h * (0.06 - i * 0.012);
-      g.fillStyle = col; g.beginPath(); g.moveTo(0, h);
-      for (let k = 0; k <= 40; k++) { const x = (k / 40) * w; g.lineTo(x, base - amp * Math.sin((k / 40) * (3 + i) + i * 1.3)); }
-      g.lineTo(w, h); g.fill();
-    });
-    // A house on the middle hill, windows lit at night.
-    const hx = w * 0.68, hy = h * 0.66, hw = w * 0.05;
-    g.fillStyle = s.lights ? "#0d1426" : "#f3efe6"; g.fillRect(hx, hy, hw, hw * 0.7);
-    g.fillStyle = s.lights ? "#1a2238" : "#b5533c"; g.beginPath(); g.moveTo(hx - hw * 0.1, hy); g.lineTo(hx + hw / 2, hy - hw * 0.45); g.lineTo(hx + hw * 1.1, hy); g.fill();
-    g.fillStyle = s.lights ? `rgba(255,${200 + 20 * Math.sin(t * 3)},120,.95)` : "#6b8fb0";
-    g.fillRect(hx + hw * 0.15, hy + hw * 0.18, hw * 0.25, hw * 0.22); g.fillRect(hx + hw * 0.6, hy + hw * 0.18, hw * 0.25, hw * 0.22);
-    // Road with cars passing.
-    const ry = h * 0.86;
-    g.fillStyle = s.road; g.fillRect(0, ry, w, h * 0.06);
-    [[0, 1], [0.45, -1], [0.75, 1]].forEach(([o, dir], i) => {
-      let x = (o + p * (1.6 + i * 0.4)) % 1.2 - 0.1; if (dir < 0) x = 1 - x;
-      const cx = x * w, cw = w * 0.05, cy = ry + h * (dir > 0 ? 0.008 : 0.03);
-      g.fillStyle = ["#e94f37", "#f6f7f8", "#2f6fdb"][i]; g.fillRect(cx, cy, cw, h * 0.022);
-      if (s.lights) {
-        const fx = dir > 0 ? cx + cw : cx, beam = g.createRadialGradient(fx, cy + h * 0.01, 0, fx, cy + h * 0.01, w * 0.06);
-        beam.addColorStop(0, "rgba(255,240,180,.85)"); beam.addColorStop(1, "rgba(255,240,180,0)");
-        g.fillStyle = beam; g.fillRect(fx - w * 0.06, cy - w * 0.06, w * 0.12, w * 0.12);
-        g.fillStyle = "#ff3b30"; g.fillRect(dir > 0 ? cx : cx + cw - 3, cy + 2, 3, 3);
-      }
-    });
-    if (s.fog) { const f = g.createLinearGradient(0, h * 0.35, 0, h); f.addColorStop(0, "rgba(235,240,245,0)"); f.addColorStop(1, `rgba(235,240,245,${s.fog})`); g.fillStyle = f; g.fillRect(0, 0, w, h); }
+  // The clips (owner, 6 Dec: real footage, not drawings). Each file names its clip: a real video from Pexels
+  // (assets/demo/real, README credits) that every tile showing it draws from the same <video>, so the tiles play
+  // together, or the ad: a real product photo with the headline and logo placed by the file's `ad`. Each tile's grade is
+  // a CSS filter on its canvas (compareDemo look), so versions differ the way graded exports do.
+  const PICS = {};
+  const pic = (path) => PICS[path] || (PICS[path] = Object.assign(new Image(), { src: path }));
+  const VIDEOS = {};
+  // made only when a tile first shows that clip, so a clip nobody opens is never downloaded
+  const video = (clip) => VIDEOS[clip] || (VIDEOS[clip] = Object.assign(document.createElement("video"),
+    { src: `assets/demo/real/${clip}.mp4`, muted: true, loop: true, playsInline: true, preload: "auto" }));
+  const AD = "assets/demo/real/product.webp";
+  const FONT = '-apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif';
+  function drawScene(g, w, h, t, f) {
+    const clip = f.clip, ad = clip === "ad" ? f.ad : null;
+    const src = ad ? pic(AD) : video(clip);
+    const NW = src.naturalWidth || src.videoWidth, NH = src.naturalHeight || src.videoHeight;
+    if (!NW || (src.readyState !== undefined && src.readyState < 2)) { g.fillStyle = "#2a3248"; g.fillRect(0, 0, w, h); return; }
+    // the part of the picture that covers the tile (tall tiles in a grid of two take a narrower slice); an ad version
+    // frames the product closer (h) and further left or right (x)
+    const z = ad ? 1 + (ad.h - 0.74) * 2.2 : 1;
+    const iw = w / h > NW / NH ? NW / z : (NH / z) * (w / h), ih = iw * h / w;
+    const sx = (NW - iw) * (ad ? 1 - ad.x : 0.5), sy = (NH - ih) * 0.5;
+    // the green version: the same shoot, the backdrop recoloured
+    if (ad && ad.model === "green") g.filter = "hue-rotate(95deg) saturate(.9)";
+    g.drawImage(src, sx, sy, iw, ih, 0, 0, w, h);
+    g.filter = "none";
+    if (!ad) return;
+    // an ad's versions differ in framing, colour, the headline's place, size and colour and the logo's place (owner, 6 Dec)
+    const k = w / iw, X = (fx) => (fx * NW - sx) * k, Y = (fy) => (fy * NH - sy) * k;
+    const fs = ad.size * NH * k;
+    g.fillStyle = ad.color; g.textAlign = "left"; g.textBaseline = "alphabetic";
+    g.font = `800 ${fs}px ${FONT}`; g.fillText("SUMMER '27", X(ad.tx), Y(ad.ty));
+    g.font = `500 ${fs * 0.3}px ${FONT}`; g.fillText("The new collection", X(ad.tx) + fs * 0.04, Y(ad.ty) + fs * 0.5);
+    const ls = 0.024 * NH * k, lx = X(ad.lx), ly = Y(ad.ly);
+    g.font = `700 ${ls}px ${FONT}`; const lw = g.measureText("ATELIER 27").width;
+    g.fillStyle = "#1d1a1a"; g.fillText("ATELIER 27", lx, ly);
+    g.strokeStyle = "#1d1a1a"; g.lineWidth = Math.max(1, ls * 0.08); g.strokeRect(lx - ls * 0.5, ly - ls * 1.15, lw + ls, ls * 1.6);
   }
 
   function compareDemo(box) {
-    const T = S.compareDemo, COUNTS = [2, 4, 6, 9], KEYS = ["codec", "res", "fps", "size"];
+    // T = the files in the 9 tiles' order: the File count buttons show the first n of the lake's nine versions, an example
+    // puts its own files first
+    const ALL = S.compareDemo, EX = S.compareSets, COUNTS = [2, 4, 6, 9], KEYS = ["codec", "res", "fps", "size"];
+    const NINE = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+    let T = NINE.map((j) => ALL[j]), exAt = -1, cycle = 0;
     const COLS = { 2: 2, 4: 2, 6: 3, 9: 3 };
     const still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let n = 2, ref = 0, big = -1, mode = "grid", sound = 0, wipe = 0.5, playing = !still, t = 4, last = 0, raf = 0, dirty = true;
+    let n = 2, ref = 0, big = -1, mode = "wipe", sound = 0, wipe = 0.5, playing = !still, t = 4, last = 0, raf = 0, dirty = true;
     let story = null, storyDone = false, timers = [];
     box.classList.add("cw");
     box.innerHTML = `${chrome("", `<div class="cw-tools"><span data-k="cmpf.files"></span>
@@ -667,7 +678,7 @@
       <div class="cw-hint"></div>
       <svg class="cw-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.6L10 19z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
     const stage = $(".cw-stage", box), tiles = $$(".cw-tile", box), cans = tiles.map((tl) => $("canvas", tl)), cursor = $(".cw-cursor", box);
-    const spec = (f, k) => (k === "fps" ? `${f.fps} fps` : f[k]);
+    const spec = (f, k) => (k === "fps" ? (f.fps ? `${f.fps} fps` : "—") : f[k]);
 
     function layout() {
       if (n !== 2) mode = "grid";
@@ -709,7 +720,8 @@
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       cans.forEach((cv, i) => {
         if (i >= n) return;
-        const w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
+        // a proxy is drawn small and scaled up, so it looks as soft as a 720p copy next to 4K
+        const q = T[i].scale || 1, w = Math.round(cv.clientWidth * dpr * q), h = Math.round(cv.clientHeight * dpr * q);
         if (w && (cv.width !== w || cv.height !== h)) { cv.width = w; cv.height = h; dirty = true; }
       });
     }
@@ -717,7 +729,7 @@
     function draw() {
       cans.forEach((cv, i) => {
         if (i >= n || !cv.width || (mode === "grid" && big >= 0 && i !== big)) return;
-        drawScene(cv.getContext("2d"), cv.width, cv.height, t, SCENES[T[i].scene]);
+        drawScene(cv.getContext("2d"), cv.width, cv.height, t, T[i]);
       });
     }
     function paintClock() {
@@ -728,12 +740,13 @@
       raf = requestAnimationFrame(tick);
       if (playing) { t = (t + Math.min(0.1, (now - (last || now)) / 1000)) % DUR; dirty = true; }
       last = now;
+      syncVideo();
       if (dirty) { draw(); paintClock(); dirty = false; }
     }
     const setPlaying = (p) => { playing = p; last = 0; layout(); };
     const seek = (frac) => { t = Math.min(DUR - 0.01, Math.max(0, frac * DUR)); dirty = true; };
 
-    // ---- The short story when the section first shows: side by side, playing; a pointer clicks Wipe; it drags the line.
+    // ---- The short story when the section first shows: the first example already in Wipe (owner, 6 Dec), a pointer drags the line.
     const at = (ms, fn) => timers.push(setTimeout(fn, ms));
     const pointTo = (el, dx = 0.5, dy = 0.5) => {
       const b = box.getBoundingClientRect(), r = el.getBoundingClientRect();
@@ -764,29 +777,52 @@
     function playStory() {
       endStory(false);
       storyDone = false;
-      n = 2; mode = "grid"; big = -1; ref = 0; wipe = 0.5; t = 0; playing = true; last = 0;
+      stopCycle(); files(EX[0].files); pick(0);
+      n = 2; mode = "wipe"; big = -1; ref = 0; wipe = 0.5; t = 0; playing = true; last = 0;
       layout();
-      if (still) { mode = "wipe"; playing = false; t = 4; layout(); storyDone = true; return; }
+      if (still) { playing = false; t = 4; layout(); storyDone = true; return; }
       story = {};
-      const btn = $('[data-mode="wipe"]', box);
       cursor.classList.add("on");
-      pointTo(stage, 0.5, 0.75);
-      at(2000, () => pointTo(btn));
-      at(2900, () => { cursor.classList.add("press"); btn.classList.add("press"); });
-      at(3150, () => {
-        cursor.classList.remove("press"); btn.classList.remove("press");
-        mode = "wipe"; layout();
-        stage.animate([{ opacity: 0.55 }, { opacity: 1 }], { duration: 350, easing: "ease-out" });
-      });
-      at(3700, () => pointTo(lineEl()));
-      at(4400, () => { cursor.classList.add("press");
-        animateWipe([0.5, 0.25, 0.75, 0.5], 3000, () => at(250, () => { cursor.classList.remove("press", "drag", "on"); at(400, () => endStory(false)); }));
+      pointTo(stage, 0.5, 0.8);
+      at(700, () => pointTo(lineEl()));
+      at(1400, () => { cursor.classList.add("press");
+        animateWipe([0.5, 0.25, 0.75, 0.5], 3000, () => at(250, () => { cursor.classList.remove("press", "drag", "on"); at(400, () => { endStory(false); startCycle(); }); }));
       });
     }
     // Any real interaction takes over from the story.
     box.addEventListener("pointerdown", (e) => { if (e.isTrusted && story && !e.target.closest("[data-replay]")) endStory(true); }, true);
 
-    $$("[data-n]", box).forEach((b) => b.addEventListener("click", () => { n = +b.dataset.n; big = -1; mode = n === 2 ? "wipe" : "grid"; layout(); }));
+    $$("[data-n]", box).forEach((b) => b.addEventListener("click", () => { files([]); pick(-1); n = +b.dataset.n; big = -1; mode = n === 2 ? "wipe" : "grid"; layout(); }));
+
+    // ---- Examples under the window (owner, 6 Dec): what people compare, one click each. They take turns by themselves
+    // after the opening story until the visitor touches the demo.
+    function files(first) {
+      T = first.concat(NINE.filter((j) => !first.includes(j))).slice(0, 9).map((j) => ALL[j]);
+      tiles.forEach((tl, i) => { $(".cw-cap.top b", tl).textContent = T[i].name; cans[i].style.filter = T[i].look; });
+    }
+    const row = document.createElement("div");
+    row.className = "fd-tries cw-tries";
+    row.innerHTML = `<span data-k="find.try"></span>${EX.map((ex, k) => `<button type="button" data-ex="${k}" data-k="cmpf.ex.${ex.k}"></button>`).join("")}`;
+    box.after(row);
+    const pick = (k) => { exAt = k; $$("[data-ex]", row).forEach((b) => b.setAttribute("aria-pressed", +b.dataset.ex === k)); };
+    function useSet(k) {
+      const ex = EX[k];
+      files(ex.files); pick(k);
+      n = ex.files.length; mode = ex.mode; big = -1; ref = 0; sound = 0; wipe = 0.5;
+      layout();
+      stage.animate([{ opacity: 0.6 }, { opacity: 1 }], { duration: 300, easing: "ease-out" });
+    }
+    let rest = () => {};   // whenVisible's wait, started by the examples row too
+    const stopCycle = () => { clearInterval(cycle); cycle = 0; };
+    const startCycle = () => { if (!cycle && !still && box.dataset.touched !== "1") cycle = setInterval(() => useSet((exAt + 1) % EX.length), 5000); };
+    row.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-ex]");
+      if (!b) return;
+      if (story) endStory(true);
+      box.dataset.touched = "1"; stopCycle(); rest();
+      useSet(+b.dataset.ex);
+    });
+    box.addEventListener("pointerdown", (e) => { if (e.isTrusted && !e.target.closest("[data-replay]")) { box.dataset.touched = "1"; stopCycle(); } });
     $$("[data-mode]", box).forEach((b) => b.addEventListener("click", () => { mode = b.dataset.mode; big = -1; layout(); }));
     $$("[data-s]", box).forEach((b) => b.addEventListener("click", () => { sound = +b.dataset.s; layout(); }));
     $(".cw-play", box).addEventListener("click", () => setPlaying(!playing));
@@ -805,22 +841,133 @@
       addEventListener("pointermove", move); addEventListener("pointerup", up); addEventListener("pointercancel", up);
     });
     new ResizeObserver(() => sizeCanvases()).observe(stage);
+    pic(AD).decode().then(() => { dirty = true; if (!raf) draw(); }, () => {});
+    // each clip shown plays while the demo does, on the demo's clock (scrubbing moves it too); the others wait
+    const syncVideo = () => {
+      const shown = new Set(T.slice(0, n).map((f) => f.clip));
+      for (const [clip, v] of Object.entries(VIDEOS)) {
+        const on = raf && playing && shown.has(clip);
+        if (on && v.paused) v.play().catch(() => {}); else if (!on && !v.paused) v.pause();
+        if (v.duration && Math.abs(v.currentTime - (t % v.duration)) > 0.4) v.currentTime = t % v.duration;
+      }
+    };
 
     function render() {
-      $$("[data-k]", box).forEach((el) => (el.textContent = BF.t(el.dataset.k)));
+      [...$$("[data-k]", box), ...$$("[data-k]", row)].forEach((el) => (el.textContent = BF.t(el.dataset.k)));
       layout();
     }
     document.addEventListener("langchange", render);
+    files(EX[0].files); pick(0);   // already the first example in Wipe before the section shows
     render();
-    if (still) { mode = "wipe"; playing = false; layout(); }
+    if (still) { playing = false; layout(); }
     // Runs only while the section is on screen; the story plays once per page view.
-    whenVisible(box, () => {
+    rest = whenVisible(box, () => {
       last = 0;
       if (!raf) raf = requestAnimationFrame(tick);
       if (!storyDone && !story && box.dataset.touched !== "1") playStory();
-    }, () => { cancelAnimationFrame(raf); raf = 0; });
+      else if (storyDone) startCycle();
+    }, () => { cancelAnimationFrame(raf); raf = 0; stopCycle(); syncVideo(); });
   }
 
+
+  // ======================= Inside an archive: Space on a ZIP (Mac 0.403-0.454) =======================
+  // The list of what's inside on the left, the picked file previewed on the right, read straight from the
+  // archive. Cycles on its own until touched; a click picks a file.
+  function zipDemo(box) {
+    // mb = the file's size inside the archive (1.2 GB in all; the other files are the grey parts of the strip)
+    const FILES = [
+      { dir: "Renders", name: "Flycam_PhuQuoc.mp4", meta: "MP4 · 1920×1080 · 0:08", mb: 96, kind: "video", src: "assets/demo/real/drone.mp4" },
+      { dir: "Stills", name: "Beach_still.jpg", meta: "JPEG · 5120×2880", mb: 4.1, kind: "image", src: "assets/demo/real/beach.webp" },
+      { dir: "Stills", name: "Poster_dunes.png", meta: "PNG · 3840×2160", mb: 7.8, kind: "image", src: "assets/demo/real/dunes.webp" },
+      { dir: "Audio", name: "VO_take3.wav", meta: "WAV · 24-bit · 48 kHz · 0:41", mb: 11.8, kind: "audio" },
+      { dir: "Docs", name: "Brief_v2.pdf", meta: "PDF · 6 pages", mb: 2.3, kind: "pdf" },
+    ];
+    const TOTAL = 1200;
+    // The archive as a strip of bytes: these five files between other files, each at its share of 1.2 GB
+    const MAP = [[null, 210], [0], [null, 160], [1], [2], [null, 330], [3], [null, 250], [4], [null, 128]];
+    const mapHTML = MAP.map(([i, size]) => {
+      const w = Math.max(1.4, (i == null ? size : FILES[i].mb) / TOTAL * 100);
+      return i == null ? `<i class="zd-seg" style="flex:${w} 0 0"></i>`
+        : `<i class="zd-seg zd-seg--f zd-seg--${FILES[i].kind}" data-i="${i}" style="flex:${w} 0 0"></i>`;
+    }).join("");
+    const bars = Array.from({ length: 64 }, (_, i) => Math.round(18 + 70 * Math.abs(Math.sin(i * 0.55) * Math.cos(i * 0.17))));
+    // The left side is the List view with the archive unfolded like a folder: Delivery_Final.zip > its folders > files
+    const dirs = [...new Set(FILES.map((f) => f.dir))];
+    const size = (v) => (v >= 1000 ? (v / 1000).toFixed(1) + " GB" : (Number.isInteger(v) ? v : v.toFixed(1)) + " MB");
+    const tw = (open) => `<i class="zd-tw${open ? " open" : ""}" aria-hidden="true"></i>`;
+    const list = `<div class="zd-th"><span>Name</span><span>Size</span></div>
+      <div class="zd-row zd-root" data-fold>${tw()}<span class="zd-ic zd-ic--zip"></span><b>Delivery_Final.zip</b><span class="zd-sz">1.2 GB</span></div>
+      <div class="zd-kids" data-kids><div>${dirs.map((d) => {
+        const files = FILES.map((f, i) => [f, i]).filter(([f]) => f.dir === d);
+        const sum = files.reduce((n, [f]) => n + f.mb, 0);
+        return `<div class="zd-row zd-folder" data-fold>${tw()}<span class="zd-ic zd-ic--folder"></span>${d}<span class="zd-sz">${size(sum)}</span></div>
+          <div class="zd-kids" data-kids><div>${files.map(([f, i]) =>
+            `<button class="zd-file" data-i="${i}"><span class="zd-ic zd-ic--${f.kind}"></span><span class="zd-fn">${f.name}</span><span class="zd-sz">${size(f.mb)}</span></button>`).join("")}</div></div>`;
+      }).join("")}</div></div>`;
+    box.innerHTML = `${chrome("Delivery_Final.zip", '<span class="zd-size">ZIP · 1.2 GB</span>')}
+      <div class="zd-strip">
+        <span class="zd-box" aria-hidden="true"><i></i></span>
+        <div class="zd-mapwrap"><div class="zd-maphead"><b>Delivery_Final.zip</b><span>1.2 GB</span><span class="zd-readof"></span></div>
+          <div class="zd-map">${mapHTML}</div></div>
+        <span class="zd-zero"><b>0</b><span data-k="zip.extracted"></span></span>
+      </div>
+      <div class="zd-body">
+        <nav class="zd-list">${list}</nav>
+        <div class="zd-view">
+          <div class="zd-pane" data-kind="video"><video muted loop playsinline preload="none" src="${FILES[0].src}"></video></div>
+          <div class="zd-pane" data-kind="image"><img alt="" loading="lazy"></div>
+          <div class="zd-pane" data-kind="audio"><div class="zd-wave">${bars.map((h) => `<i style="height:${h}%"></i>`).join("")}</div></div>
+          <div class="zd-pane" data-kind="pdf"><div class="zd-page"><b>Brief</b><i></i><i></i><i style="width:62%"></i><span class="zd-img"></span><i></i><i style="width:48%"></i></div></div>
+          <div class="zd-foot"><b class="zd-name"></b><span class="zd-meta"></span><span class="zd-read" data-k="zip.read"></span></div>
+        </div>
+      </div>`;
+    const video = $("video", box), img = $(".zd-pane[data-kind=image] img", box);
+    const dec = (v) => (BF.lang === "en" ? v : v.replace(".", ","));
+    const mb = (v) => dec(Number.isInteger(v) ? String(v) : v.toFixed(1)) + " MB";
+    let at = 0, auto = null;
+    function pick(i) {
+      at = i;
+      const f = FILES[i];
+      $$(".zd-file", box).forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.i === i)));
+      $$(".zd-pane", box).forEach((p) => p.classList.toggle("on", p.dataset.kind === f.kind));
+      // only this file's bytes light up on the strip, and a scan runs across that part and nowhere else
+      $$(".zd-seg--f", box).forEach((g) => {
+        const on = +g.dataset.i === i;
+        g.classList.toggle("on", on);
+        if (on) { g.classList.remove("scan"); void g.offsetWidth; g.classList.add("scan"); }
+      });
+      const secs = dec(Math.max(0.01, f.mb / 1000).toFixed(2)) + " s";   // about 0.1 s for 100 MB (Mac 0.403)
+      $(".zd-readof", box).textContent = BF.t("zip.readof").replace("{a}", mb(f.mb)).replace("{t}", secs);
+      if (f.kind === "image") img.src = f.src;
+      if (f.kind === "video") { video.preload = "auto"; video.play().catch(() => {}); } else video.pause();
+      $(".zd-name", box).textContent = f.name;
+      $(".zd-meta", box).textContent = `${f.meta} · ${mb(f.mb)}`;
+    }
+    const rows = $$("[data-fold]", box);
+    const setOpen = (row, open) => { row.querySelector(".zd-tw").classList.toggle("open", open); row.nextElementSibling.classList.toggle("open", open); };
+    rows.forEach((row) => row.addEventListener("click", () => setOpen(row, !row.nextElementSibling.classList.contains("open"))));
+    let unfolded = false;
+    const unfold = () => {
+      if (unfolded) return;
+      unfolded = true;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return rows.forEach((r) => setOpen(r, true));
+      rows.forEach((r, k) => setTimeout(() => setOpen(r, true), 350 + k * 260));   // the zip first, then each folder
+    };
+    const stop = () => { clearInterval(auto); auto = null; };
+    const take = (i) => { box.dataset.touched = "1"; stop(); pick(i); };
+    $$(".zd-file", box).forEach((b) => b.addEventListener("click", () => take(+b.dataset.i)));
+    $$(".zd-seg--f", box).forEach((g) => g.addEventListener("click", () => take(+g.dataset.i)));
+    const render = () => { $$("[data-k]", box).forEach((el) => (el.textContent = BF.t(el.dataset.k))); pick(at); };
+    document.addEventListener("langchange", render);
+    render();
+    whenVisible(box, () => {
+      unfold();
+      if (FILES[at].kind === "video") video.play().catch(() => {});
+      if (!auto && !STILL && box.dataset.touched !== "1") auto = setInterval(() => pick((at + 1) % FILES.length), 2800);
+    }, () => { stop(); video.pause(); });
+  }
+
+  document.querySelectorAll("[data-zip-demo]").forEach(zipDemo);
   document.querySelectorAll("[data-player-demo]").forEach(playerDemo);
   document.querySelectorAll("[data-compare-demo]").forEach(compareDemo);
   document.querySelectorAll("[data-filter-demo]").forEach(filterDemo);

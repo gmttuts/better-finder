@@ -34,8 +34,13 @@
     $("[data-docs-follows]").textContent = ui("follows").replace("{mac}", D.versions.mac).replace("{desktop}", D.versions.desktop);
     $("[data-docs-search]").placeholder = ui("search");
     $("[data-docs-search]").setAttribute("aria-label", ui("search"));
-    $("[data-docs-nav]").innerHTML = D.sections.map((s) => `<a href="#${s.id}" data-nav="${s.id}"><span aria-hidden="true">${s.icon}</span>${esc(s.t[lang] ?? s.t.en)}</a>`).join("");
-    $("[data-docs-body]").innerHTML = D.sections.map((s) => `
+    // Contents in groups (D.toc); the sections follow the same order on the page.
+    const groups = D.toc.map((g) => ({ t: g.t, list: g.ids.map((id) => D.sections.find((s) => s.id === id)).filter(Boolean) }));
+    groups[groups.length - 1].list.push(...D.sections.filter((s) => !D.toc.some((g) => g.ids.includes(s.id))));
+    const sections = groups.flatMap((g) => g.list);
+    $("[data-docs-nav]").innerHTML = groups.map((g) => `<div class="toc-group"><p class="toc-label">${esc(g.t[lang] ?? g.t.en)}</p>${
+      g.list.map((s) => `<a href="#${s.id}" data-nav="${s.id}"><span aria-hidden="true">${s.icon}</span>${esc(s.t[lang] ?? s.t.en)}</a>`).join("")}</div>`).join("");
+    $("[data-docs-body]").innerHTML = sections.map((s) => `
       <section class="doc-section" id="${s.id}">
         <h2><a class="anchor" href="#${s.id}" aria-hidden="true">#</a>${esc(s.t[lang] ?? s.t.en)}</h2>
         ${s[lang] ?? s.en}

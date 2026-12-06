@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Better Explora: Install</title>
+  <meta name="description" content="Download Better Explora for Mac, Windows or Linux and set it up in five minutes.">
+  <link rel="canonical" href="https://betterthingslab.com/explora/install.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Better Explora">
+  <meta property="og:url" content="https://betterthingslab.com/explora/install.html">
+  <meta property="og:title" content="Better Explora: Install">
+  <meta property="og:description" content="The Finder, made for media. Press Space to see your files without their apps, ⌘K to find them.">
+  <meta property="og:image" content="https://betterthingslab.com/explora/assets/og-2026.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="icon" href="assets/favicon-2026.png">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("bf.theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="styles-b.css">
+  <link rel="stylesheet" href="assets/pricing-page.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="index.html"><img src="assets/icon-2026-64.png" alt="" width="26" height="26">Better Explora</a>
+    <nav class="links">
+      <a href="index.html#see" data-i18n="nav.features">Features</a>
+      <a href="index.html#work" data-i18n="nav.work">For your work</a>
+      <a href="pricing.html" data-i18n="nav.pricing">Pricing</a>
+      <a href="docs.html" data-i18n="nav.docs">Docs</a>
+      <a href="#" data-releases-open data-i18n="nav.new">What's new</a>
+    </nav>
+    <label class="lang"><span class="sr-only">Language</span><select data-lang-select aria-label="Language"></select></label>
+    <a class="btn btn-small" href="#install" data-i18n="nav.download">Download free</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Menu" data-nav-toggle><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </header>
+
+  <main id="top">
+    <!-- Install: moved off the landing page (owner, 21 Nov); main.js adds the Windows / Linux card to #install -->
+    <section id="install" class="block wrap narrow pp-top">
+      <a class="pp-back fine" href="index.html"><span aria-hidden="true">←</span> <span data-i18n="pp.back">Back to the home page</span></a>
+      <h1><span data-i18n="install.kicker">Install</span>. <span class="soft" data-i18n="install.title">Five minutes.</span></h1>
+      <div class="download-card">
+        <img src="assets/icon-2026-128.png" alt="" width="56" height="56">
+        <div><strong>Better Explora <span data-version></span></strong><span class="fine" data-requires></span><span class="fine"><span class="soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2.3l5.7-.8v5.5H1zM7.5 1.4L15 .3V7H7.5zM1 8h5.7v5.5L1 12.7zM7.5 8H15v6.7l-7.5-1z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1c-1.7 0-2.6 1.4-2.6 3.3 0 1-.5 1.6-1.2 2.5C3.3 8 2.6 9.3 2.6 10.6c0 .5.1 1 .3 1.3-.6.3-1 .8-1 1.3 0 .9 1.2 1.3 2.5 1.6.8.2 1.4.6 2 .9.5.2 1 .3 1.6.3s1.1-.1 1.6-.3c.6-.3 1.2-.7 2-.9 1.3-.3 2.5-.7 2.5-1.6 0-.5-.4-1-1-1.3.2-.3.3-.8.3-1.3 0-1.3-.7-2.6-1.6-3.8-.7-.9-1.2-1.5-1.2-2.5C10.6 2.4 9.7 1 8 1z"/></svg><span data-i18n="req.soon">Windows 10 / 11 and Linux: the new version has caught up with the Mac app and is being tested.</span></span></span></div>
+        <a class="btn" data-download><span data-i18n="hero.download">Download for Mac</span></a>
+      </div>
+      <ol class="steps" id="steps">
+        <li><h3 data-i18n="install.1.t">Drag to Applications</h3><p data-i18n="install.1.d">Open the .dmg and drag Better Explora into Applications. When it asks for access to folders (Desktop, Documents, Downloads, external drives), click Allow.</p></li>
+        <li>
+          <h3 data-i18n="install.2.t">Allow the first launch</h3><p data-i18n="install.2.d">Better Explora isn't notarized by Apple yet, so macOS blocks it the first time. It isn't a virus. <b>macOS 15 Sequoia or later:</b> open the app once (it gets blocked), then System Settings ▸ Privacy & Security, scroll down, click <b>Open Anyway</b> next to “Better Explora was blocked”, enter your password ▸ <b>Open</b>. <b>macOS 13–14:</b> Control-click Better Explora in Applications ▸ <b>Open</b> ▸ <b>Open</b>.</p>
+          <p class="fine" id="damaged" data-i18n="install.2.x">Says “damaged”? Paste this into Terminal, press Return, then open the app again:</p>
+          <div class="code"><code>xattr -dr com.apple.quarantine "/Applications/Better Explora.app"</code><button data-copy data-i18n="install.copy">Copy</button></div>
+        </li>
+        <li>
+          <h3 data-i18n="install.3.t">Optional extras</h3><p data-i18n="install.3.d">For MKV / WebM / AVI, install ffmpeg. For faster or older-macOS transcripts, install whisper.cpp:</p>
+          <div class="code"><code>brew install ffmpeg</code><button data-copy data-i18n="install.copy">Copy</button></div>
+          <div class="code"><code>brew install whisper-cpp</code><button data-copy data-i18n="install.copy">Copy</button></div>
+        </li>
+      </ol>
+      <p class="warn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4L2.8 20h18.4z"/><path d="M12 10v4.5M12 17.4v.1"/></svg> <span data-i18n="install.warn">Better Explora moves, renames and deletes real files, just like Finder. Try it on a copy of a folder first.</span></p>
+    </section>
+
+
+    <section class="block wrap narrow end-cta">
+      <h2 data-i18n="end.title" data-space-key>Press Space on your own files.</h2>
+      <div class="cta-row"><a class="btn btn-soft" href="index.html" data-i18n="pp.back">Back to the home page</a><a class="btn btn-soft" href="pricing.html" data-i18n="hero.plans">Free, no account · Pro $15 once</a></div>
+    </section>
+  </main>
+
+  <footer class="footer wrap" data-site-foot>
+    <div class="foot-bottom"><span class="fine">© <span data-year></span> Better&nbsp;Explora</span></div>
+  </footer>
+
+  <dialog class="support-modal" data-support-modal>
+    <button class="x" data-close aria-label="Close">×</button>
+    <h3 data-support-title></h3>
+    <p class="fine" data-i18n="support.scan">Scan with your phone</p>
+    <div class="qr-row" data-support-qr></div>
+    <p class="fine" data-i18n="support.thanks">Thank you, it means a lot.</p>
+  </dialog>
+
+  <dialog class="rel-modal" data-releases-modal>
+    <header><div><h3 data-i18n="new.title">Release notes</h3><p class="fine"><span data-i18n="new.sub">Every version up to the one you can download, and the ones made since, folded at the top.</span> <span data-i18n="new.note"></span></p></div>
+      <button class="x" data-close aria-label="Close">×</button></header>
+    <ol class="releases" data-releases></ol>
+  </dialog>
+
+  <script src="content.js"></script>
+  <script src="data/changelog.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

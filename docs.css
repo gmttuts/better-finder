@@ -23,7 +23,9 @@
 .docs-toc { margin-top: 18px; }
 .docs-toc summary { cursor: pointer; font-weight: 600; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; padding: 4px 0 8px; list-style: none; }
 .docs-toc summary::-webkit-details-marker { display: none; }
-.docs-toc nav { display: flex; flex-direction: column; gap: 2px; }
+.docs-toc nav, .toc-group { display: flex; flex-direction: column; gap: 2px; }
+.docs-toc nav { gap: 16px; }
+.toc-label { margin: 0; padding: 0 10px 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
 .docs-toc nav a { display: flex; gap: 10px; align-items: center; padding: 7px 10px; border-radius: 8px; text-decoration: none; color: var(--text); font-size: 15px; opacity: .78; }
 .docs-toc nav a span { width: 20px; text-align: center; }
 .docs-toc nav a:hover { background: var(--panel); opacity: 1; }

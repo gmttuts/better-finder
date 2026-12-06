@@ -1,0 +1,52 @@
+/* pricing.html: the price cards, then every feature Free and Pro, then questions and one more Buy */
+.pp-top { padding-top: clamp(40px, 6vw, 72px); }
+.pp-top h1 { font-size: clamp(30px, 4.4vw, 52px); max-width: 18em; }
+.pp-back { display: inline-block; margin-bottom: 18px; text-decoration: none; }
+.pp-detail { padding-top: clamp(64px, 8vw, 110px); }
+.pp-detail h2 { margin-bottom: 8px; }
+.pf-table { max-width: none; margin-top: 28px; }
+/* the column names (with Buy) stay at the top while reading the long list */
+.pf-table thead th { position: sticky; top: 56px; z-index: 2; background: var(--bg); padding-top: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.pf-table thead .pt-pro { color: var(--text); font-size: 15px; }
+.pf-price { color: var(--muted); font-weight: 500; margin: 0 8px 0 2px; }
+.pf-table thead .btn-small { padding: 6px 14px; font-size: 13px; vertical-align: middle; }
+.pf-group th { padding-top: 34px; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); }
+.pf-table tbody th { font-weight: 450; }
+.pf-table .pt-no { font-size: 16px; }
+.pp-faq .faq { margin-top: 22px; }
+.pp-end { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-top: 40px; }
+.pp-end .price-soon { color: var(--muted); flex-basis: 100%; }
+.pp-end .buy-legal { flex-basis: 100%; margin: 0; }
+@media (max-width: 860px) {
+  .pf-table thead th { top: 52px; }
+  .pf-table thead .btn-small { display: none; }
+  .pf-price { display: block; margin: 2px 0 0; font-size: 12px; }
+}
+.pf-table th, .pf-table td { overflow-wrap: break-word; }
+
+/* Phones: each feature on its own full-width line, Free and Pro side by side under it (the sticky head matches) */
+@media (max-width: 600px) {
+  .pf-table, .pf-table thead, .pf-table tbody { display: block; }
+  .pf-table thead tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
+  .pf-table thead th:first-child { display: none; }
+  .pf-table thead th { padding-left: 0; padding-right: 0; }
+  .pf-table tbody tr:not(.pf-group) { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .pf-table tbody tr:not(.pf-group) th { grid-column: 1 / -1; width: auto; padding: 0 0 6px; border: 0; font-weight: 500; }
+  .pf-table tbody td { display: block; width: auto; padding: 0; border: 0; font-size: 14px; }
+  .pf-table tr.pf-group { display: block; }
+  .pf-table tr.pf-group th { display: block; width: auto; padding: 28px 0 10px; }
+  .pf-table thead th { width: auto; }
+  .pf-price { display: inline; margin: 0 0 0 4px; font-size: 13px; }
+}
+
+/* Team under the two cards (website review, 5 Dec): Buy Team shows once its checkout link is set (content.js pro.team) */
+.team-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 20px;
+  padding: 16px 22px; border: 1px solid var(--line); border-radius: 16px; }
+.team-row p { margin: 0; }
+.team-row b { margin-right: 6px; }
+.pp-end .pp-refund { margin: 0; }
+
+/* Free and Pro, feature by feature: rows that are the same in both fold away until "Show all features" */
+.pf-table.pf-diff .pf-same, .pf-table.pf-diff tbody.pf-allsame { display: none; }
+.pf-all { margin-top: 18px; }
+.pf-table td.pt-pro, .pf-table th.pt-pro { background: color-mix(in srgb, var(--orange) 6%, var(--bg)); }

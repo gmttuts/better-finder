@@ -5,9 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Better Explora Support</title>
   <meta name="description" content="Get help with Better Explora: the docs, troubleshooting, how to report a bug, and what a bug report contains.">
+  <link rel="canonical" href="https://betterthingslab.com/explora/support.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Better Explora">
+  <meta property="og:url" content="https://betterthingslab.com/explora/support.html">
   <meta property="og:title" content="Better Explora Support">
-  <meta property="og:image" content="assets/icon.png">
-  <link rel="icon" href="assets/favicon.png">
+  <meta property="og:description" content="Get help with Better Explora: the docs, troubleshooting, how to report a bug, and what a bug report contains.">
+  <meta property="og:image" content="https://betterthingslab.com/explora/assets/og-2026.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="icon" href="assets/favicon-2026.png">
   <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="styles-b.css">
   <link rel="stylesheet" href="docs.css">
@@ -19,15 +28,18 @@
     .support .vi { opacity: .8; font-size: .95em; }
   </style>
 </head>
-<body class="docs-page" data-no-switch>
+<body class="docs-page">
   <header class="nav">
-    <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="26" height="26">Better Explora</a>
+    <a class="brand" href="index.html"><img src="assets/icon-2026-64.png" alt="" width="26" height="26">Better Explora</a>
     <nav class="links">
-      <a href="index.html#features" data-i18n="nav.features"></a>
+      <a href="index.html#see" data-i18n="nav.features"></a>
+      <a href="index.html#work" data-i18n="nav.work"></a>
+      <a href="pricing.html" data-i18n="nav.pricing"></a>
       <a href="docs.html" data-i18n="nav.docs"></a>
-      <a href="feedback.html" data-i18n="nav.feedback"></a>
     </nav>
-    <a class="btn btn-small" href="index.html#install" data-i18n="nav.download"></a>
+    <label class="lang"><span class="sr-only">Language</span><select data-lang-select aria-label="Language"></select></label>
+    <a class="btn btn-small" href="install.html" data-i18n="nav.download"></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Menu" data-nav-toggle><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </header>
 
   <main class="support">
@@ -40,6 +52,7 @@
       <ul>
         <li><a href="docs.html">The docs</a>: how everything works.</li>
         <li><a href="docs.html#troubleshooting">Troubleshooting</a>: “can't be opened”, permissions after the rename, a big cache, missing media info.</li>
+        <li><a href="https://discord.gg/WwqzCSWnWw" rel="noopener">Discord</a>: ask a question. <a href="https://github.com/gmttuts/better-finder/issues">GitHub Issues</a>: report a bug.</li>
         <li><a href="docs.html#limitations">Limitations</a>: what the app can't do yet, and why.</li>
       </ul>
     </div>
@@ -62,8 +75,7 @@
     </ul>
     <p>Better Explora never uploads anything by itself. See <a href="docs.html#privacy">Privacy</a>.</p>
 
-    <!-- Support is GitHub Issues and Discord (owner, 14 Nov 2026). OWNER: put the Discord invite link in place of
-         DISCORD-INVITE below (and in the app: Support.discord in mac/.../Support.swift). -->
+    <!-- Support is GitHub Issues and Discord (owner, 14 Nov 2026; invite from the owner 20 Nov, same link as the app's Help ▸ Discord). -->
     <h2 id="contact">Contact</h2>
     <div class="card">
       <h3 style="margin-top:0">GitHub Issues: bugs</h3>
@@ -74,20 +86,15 @@
     </div>
     <div class="card" id="discord">
       <h3 style="margin-top:0">Discord: questions and help</h3>
-      <p>Ask how to do something, share tips and talk with other users. <span data-discord>The invite link is coming soon.</span></p>
+      <p>Ask how to do something, share tips and talk with other users. <a href="https://discord.gg/WwqzCSWnWw" rel="noopener">Join the Better Explora Discord</a>.
+         In the app: <b>Help ▸ Discord</b> (also in About Better Explora, Report a Bug and For IT and Studios).</p>
+      <p class="vi" lang="vi">Hỏi cách dùng, chia sẻ mẹo và trò chuyện với người dùng khác. <a href="https://discord.gg/WwqzCSWnWw" rel="noopener">Vào Discord của Better Explora</a>.</p>
     </div>
     <p>Ideas and feature requests also go to the <a href="feedback.html">feedback board</a>.</p>
   </main>
 
-  <footer class="footer wrap">
-    <div class="foot-brand"><img src="assets/icon.png" alt="" width="40" height="40"><span data-i18n="footer.made"></span></div>
-    <nav>
-      <a href="index.html#install" data-i18n="nav.download"></a>
-      <a href="docs.html" data-i18n="nav.docs"></a>
-      <a href="feedback.html" data-i18n="nav.feedback"></a>
-      <a href="index.html#support" data-i18n="nav.support"></a>
-    </nav>
-    <span class="fine">© <span data-year></span> Better Explora (formerly Better Finder)</span>
+  <footer class="footer wrap" data-site-foot>
+    <div class="foot-bottom"><span class="fine">© <span data-year></span> Better&nbsp;Explora</span></div>
   </footer>
 
   <script src="content.js"></script>

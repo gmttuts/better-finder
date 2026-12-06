@@ -12,7 +12,7 @@
     const inst = instances.get(b.closest("[data-views-demo]")) || main;
     inst?.pick(b.dataset.view, e.isTrusted);
   });
-  // A MacBook drawn in HTML: the screen is laid out at 1440×900 and scaled to fit, like a real screenshot.
+  // A MacBook screen drawn in HTML (no keyboard base, so its shadow sits on the page): the screen is laid out at 1440×900 and scaled to fit, like a real screenshot.
   document.querySelectorAll("[data-macbook]").forEach((mb) => {
     mb.innerHTML = `
       <div class="mbp-lid"><div class="mbp-display"><div class="mbp-canvas">
@@ -20,9 +20,8 @@
           <span class="mbp-right"><span>⌕</span><span>◉</span><span>Tue 21 Oct&nbsp; 9:41</span></span></div>
         <div class="mbp-icons"><span class="hd"><i></i>Macintosh HD</span><span><i></i>Projects</span><span><i></i>Footage</span></div>
         <div class="mbp-win vd" data-views-demo data-views-still="grid" data-views-filters></div>
-        <div class="mbp-dock"><i style="--c:#3b82f6"></i><i style="--c:#22c55e"></i><span class="mbp-slot"><span class="mbp-old" aria-hidden="true"><b></b></span><img class="mbp-bf" src="assets/icon.png" alt=""></span><i style="--c:#f97316"></i><i style="--c:#a855f7"></i><i style="--c:#ef4444"></i></div>
-      </div></div><span class="mbp-notch"></span></div>
-      <div class="mbp-base"></div>`;
+        <div class="mbp-dock"><i style="--c:#3b82f6"></i><i style="--c:#22c55e"></i><span class="mbp-slot"><span class="mbp-old" aria-hidden="true"><b></b></span><img class="mbp-bf" src="assets/icon-2026-128.png" alt=""></span><i style="--c:#f97316"></i><i style="--c:#a855f7"></i><i style="--c:#ef4444"></i></div>
+      </div></div><span class="mbp-notch"></span></div>`;
     const display = mb.querySelector(".mbp-display"), canvas = mb.querySelector(".mbp-canvas");
     new ResizeObserver(() => canvas.style.setProperty("--k", display.clientWidth / 1440)).observe(display);
     macIntro(mb);
@@ -42,7 +41,7 @@
     let peekEl = null;
     const stage = () => mb.querySelector(".mbp-win .vd-stage");
     function peekIcon() {
-      if (!peekEl) { peekEl = Object.assign(document.createElement("img"), { src: "assets/icon.png", alt: "", className: "mbp-peek" }); stage().appendChild(peekEl); }
+      if (!peekEl) { peekEl = Object.assign(document.createElement("img"), { src: "assets/icon-2026-128.png", alt: "", className: "mbp-peek" }); stage().appendChild(peekEl); }
       return peekEl;
     }
     // a tile's thumbnail box in stage pixels
@@ -131,48 +130,64 @@
       dock.animate([{ transform: "translateX(-50%)" }, { transform: "translateX(-50%) translateY(7px)", offset: .2 }, { transform: "translateX(-50%) translateY(-3px)", offset: .5 }, { transform: "translateX(-50%)" }], { duration: 450 });
       mb.querySelector(".mbp-display").animate([{ transform: "none" }, { transform: "translate(-3px, 3px)", offset: .2 }, { transform: "translate(3px, -2px)", offset: .45 }, { transform: "translate(-2px, 1px)", offset: .7 }, { transform: "none" }], { duration: 380 });
     }
-    function play() {
+    // The icon leaps straight in (no hide and seek), the window turns into Better Explora ~3 s in, then the filter chips
+    // and Tidy Up. Each loop plays the whole scene again from the plain Finder (owner, 5 Dec 2026; the UI review of
+    // 21 Nov had made it play once per page load, when the plain Finder was held ~7 s).
+    let introDone = false;
+    function play(intro = !introDone) {
       timers.forEach(clearTimeout); timers = [];
-      bf.getAnimations().forEach((a) => a.cancel()); old.getAnimations().forEach((a) => a.cancel());
-      if (peekEl) { peekEl.getAnimations().forEach((a) => a.cancel()); peekEl.style.opacity = 0; }
       if (reduce) return finish();
       pending = false;
       mb.querySelector(".mbp-win").__vd?.reset();
-      mb.classList.add("intro", "old");
-      items().forEach((el) => el.classList.add("old"));
-      bf.style.opacity = 0;
-      // hide and seek behind the grey tiles
-      later(900, () => peek(8, "top", 1500, -14, true));
-      later(2550, () => peek(0, "corner", 1500, -20, true));
-      later(4200, leap);
-      // after the landing: wind up, dash into the slot and kick the old icon right off the screen
-      later(6750, () => {
-        bf.animate([
-          { transform: "translate(-78px, 0) rotate(-720deg) scale(1, 1)" },
-          { transform: "translate(-112px, 0) rotate(-735deg) scale(.82, 1.15)", offset: .45 },
-          { transform: "translate(12px, 0) rotate(-712deg) scale(1.22, .85)", offset: .82 },
-          { transform: "translate(0, 0) rotate(-720deg) scale(1, 1)" },
-        ], { duration: 480, easing: "ease-in-out", fill: "forwards" });
-      });
-      later(7140, () => {
-        old.animate([
-          { transform: "translate(0, 0) rotate(0) scale(1)" },
-          { transform: "translate(70px, -60px) rotate(120deg) scale(1.1)", offset: .12 },
-          { transform: "translate(1400px, -1100px) rotate(1080deg) scale(.6)" },
-        ], { duration: 900, easing: "cubic-bezier(.15,.7,.3,1)", fill: "forwards" });
-      });
-      later(7350, () => {
-        mb.classList.remove("old");
-        items().forEach((el, i) => later(i * 45, () => el.classList.remove("old")));
-      });
-      later(8750, () => mb.classList.remove("intro"));
-      // quick pass through the filter chips, then Tidy Up, then start over
+      let t0 = 300;
+      if (intro) {
+        // the Dock icons go back to the start only when the intro runs again (the loop keeps Better Explora in the Dock)
+        bf.getAnimations().forEach((a) => a.cancel()); old.getAnimations().forEach((a) => a.cancel());
+        if (peekEl) { peekEl.getAnimations().forEach((a) => a.cancel()); peekEl.style.opacity = 0; }
+        introDone = true;
+        mb.classList.add("intro", "old");
+        items().forEach((el) => el.classList.add("old"));
+        bf.style.opacity = 0;
+        later(150, leap);
+        // after the landing: wind up, dash into the slot and kick the old icon right off the screen
+        later(2700, () => {
+          bf.animate([
+            { transform: "translate(-78px, 0) rotate(-720deg) scale(1, 1)" },
+            { transform: "translate(-112px, 0) rotate(-735deg) scale(.82, 1.15)", offset: .45 },
+            { transform: "translate(12px, 0) rotate(-712deg) scale(1.22, .85)", offset: .82 },
+            { transform: "translate(0, 0) rotate(-720deg) scale(1, 1)" },
+          ], { duration: 480, easing: "ease-in-out", fill: "forwards" });
+        });
+        later(3090, () => {
+          old.animate([
+            { transform: "translate(0, 0) rotate(0) scale(1)" },
+            { transform: "translate(70px, -60px) rotate(120deg) scale(1.1)", offset: .12 },
+            { transform: "translate(1400px, -1100px) rotate(1080deg) scale(.6)" },
+          ], { duration: 900, easing: "cubic-bezier(.15,.7,.3,1)", fill: "forwards" });
+        });
+        later(3300, () => {
+          mb.classList.remove("old");
+          items().forEach((el, i) => later(i * 45, () => el.classList.remove("old")));
+        });
+        // (the last tile pops in at ~4.1 s and its pop ends ~4.55 s; the chips start right after, owner 5 Dec)
+        later(4550, () => mb.classList.remove("intro"));
+        t0 = 4550;
+      }
+      // quick pass through the filter chips, then Tidy Up, then again (without the intro)
       const vd = mb.querySelector(".mbp-win").__vd;
-      ["video", "motion", "3d", "gif", "all"].forEach((t, i) => later(8850 + i * 700, () => vd.filter(t)));
-      later(12750, () => vd.tidy());
-      later(17100, () => (visible ? play() : (pending = true)));
+      // the full grid shows first and longest (UI review 21 Nov: a still of the hero often caught the 3-file GIF filter);
+      // right after the intro the chips start soon (owner, 5 Dec: the wait after the logo landed felt too long)
+      const lead = intro ? 100 : 2000;
+      const chips = [...window.SITE.filters.chips.map((c) => c.id), "all"];
+      // each filter holds long enough to settle and be read (owner, 6 Dec: tiles overlapped mid-change at 550 ms)
+      const step = 800;
+      chips.forEach((t, i) => later(t0 + lead + i * step, () => vd.filter(t)));
+      const tidyAt = t0 + lead + chips.length * step + 450;
+      later(tidyAt, () => vd.tidy());
+      // every loop starts over from the plain Finder and the icon's leap (owner, 5 Dec)
+      later(tidyAt + 4400, () => (visible ? play(true) : (pending = true)));
     }
-    mb.addEventListener("click", () => { played = true; play(); });
+    mb.addEventListener("click", () => { played = true; play(true); });
     if ("IntersectionObserver" in window) {
       // plays when the MacBook comes into view, and loops while it stays there
       new IntersectionObserver(([e]) => {
@@ -191,7 +206,7 @@ function setup(box) {
   const files = window.SITE.viewsDemo;
   const F = window.SITE.filters;
   // type of each file for the filter chips, and its colour tags (from content.js filters.files)
-  const typeOf = (f) => (/lottie|rive/i.test(f.kind) ? "motion" : /3d|blender/i.test(f.kind) ? "3d" : /gif/i.test(f.kind) ? "gif" : "video");
+  const typeOf = (f) => f.type || (/lottie|rive/i.test(f.kind) ? "motion" : /3d|blender/i.test(f.kind) ? "3d" : "video");
   const tagsOf = (i) => (F.files.find((x) => x.i === i) || { tags: [] }).tags;
   const tagColor = (id) => F.tags.find((t) => t.id === id).color;
   let filterType = "all";
@@ -280,18 +295,37 @@ function setup(box) {
     return out;
   }
 
-  function apply(animate) {
+  // Filter change in the grid: tiles that leave or change slot fade out first, then reappear in their new slot,
+  // so no tile ever slides across another (owner, 6 Dec: a still of the hero caught tiles piled up mid-move).
+  let swapT = 0;
+  const at = (p) => `translate(${p.x}px, ${p.y}px) scale(${p.s || 1})`;
+  function refilter(t) {
+    filterType = t;
+    clearTimeout(swapT);
+    if (reduce || view !== "grid") return apply(true);
+    const L = layout();
+    items.forEach((el, i) => {
+      if (el.classList.contains("vd-hide") || (!L[i].hide && el._at === at(L[i]))) return;
+      Object.assign(el.style, { transition: "opacity .12s", transitionDelay: "0ms", opacity: 0 });
+    });
+    swapT = setTimeout(() => apply(true, true), 130);
+  }
+
+  function apply(animate, swap) {
     selSlot = null;
     const L = layout();
+    let k = 0;
     items.forEach((el, i) => {
       const p = L[i];
       el.style.transition = animate ? "" : "none";
       el.style.transitionDelay = animate && !reduce ? `${(i % 9) * 10}ms` : "0ms";
+      if (swap && !p.hide && el._at !== at(p))
+        Object.assign(el.style, { transition: "transform 0s, width 0s, height 0s, opacity .22s", transitionDelay: `${k++ * 25}ms` });
       el.style.width = p.w + "px";
       el.style.height = p.h + "px";
-      el.style.transform = `translate(${p.x}px, ${p.y}px) scale(${p.s || 1})`;
+      el.style.transform = el._at = at(p);
       el.style.opacity = p.o ?? 1;
-      el.style.zIndex = p.z ?? (p.big ? 5 : 1);
+      el.style.zIndex = p.z ?? (p.big ? 5 : p.hide ? 0 : 1);
       el.classList.toggle("big", !!p.big);
       el.classList.toggle("vd-hide", !!p.hide);
       if (!p.hide) last[i] = { x: p.x, y: p.y };
@@ -334,12 +368,15 @@ function setup(box) {
   }
 
   // ---------- Interaction ----------
-  let auto = null;
+  let auto = null, shown = false;
   const stopAuto = () => { clearInterval(auto); auto = null; };
-  instances.set(box, { pick: (v, byUser) => { if (byUser) stopAuto(); set(v); } });
+  // a click stops the cycle; left alone for a while, it cycles again (BF.idle)
+  const later = window.BF?.idle ? BF.idle(box, () => { if (shown && !auto) startAuto(); }) : () => {};
+  instances.set(box, { pick: (v, byUser) => { if (byUser) { stopAuto(); later(); } set(v); } });
   if (!still && !main) main = instances.get(box);
   items.forEach((el, i) => el.addEventListener("click", () => {
     stopAuto();
+    later();
     selected = i;
     apply(true);
   }));
@@ -353,6 +390,7 @@ function setup(box) {
   if ("IntersectionObserver" in window) {
     let started = false;
     new IntersectionObserver(([e]) => {
+      shown = e.isIntersecting;
       if (e.isIntersecting && !started) { started = true; startAuto(); }
       else if (!e.isIntersecting && auto) { stopAuto(); started = false; }
     }, { threshold: 0.4 }).observe(box);
@@ -391,7 +429,7 @@ function setup(box) {
     }
     let tidyTimers = [];
     box.__vd = {
-      filter(t) { filterType = t; apply(true); },
+      filter: refilter,
       tidy() {
         filterType = "all"; apply(true);
         menu.classList.add("on");
@@ -456,6 +494,7 @@ function setup(box) {
         menu.classList.remove("on", "tap");
         wand.getAnimations().forEach((a) => a.cancel());
         folders.forEach((f) => f.el.classList.remove("on"));
+        clearTimeout(swapT);
         filterType = "all";
         apply(false);
       },

@@ -44,13 +44,6 @@ window.DOCS_SHORTCUTS = {
 "fixed": false
 },
 {
-"id": "file.open",
-"group": "File",
-"title": "Open selection",
-"keys": "⌘↓",
-"fixed": false
-},
-{
 "id": "file.browseArchive",
 "group": "File",
 "title": "Browse Archive (look inside, read-only)",
@@ -62,6 +55,48 @@ window.DOCS_SHORTCUTS = {
 "group": "File",
 "title": "Get Info / Tags",
 "keys": "⌘I",
+"fixed": false
+},
+{
+"id": "file.inspector",
+"group": "File",
+"title": "Show Inspector (Get Info that follows the selection)",
+"keys": "⌥⌘I",
+"fixed": false
+},
+{
+"id": "file.makeAlias",
+"group": "File",
+"title": "Make Alias (also ⌘L)",
+"keys": "⌃⌘A",
+"fixed": false
+},
+{
+"id": "file.eject",
+"group": "File",
+"title": "Eject (the selected disk, or the disk shown)",
+"keys": "⌘E",
+"fixed": false
+},
+{
+"id": "file.print",
+"group": "File",
+"title": "Print (in the file's own app)",
+"keys": "⌘P",
+"fixed": false
+},
+{
+"id": "file.newSmartFolder",
+"group": "File",
+"title": "New Smart Folder (Advanced Search)",
+"keys": "⌥⌘N",
+"fixed": false
+},
+{
+"id": "file.slideshow",
+"group": "File",
+"title": "Slideshow (Quick Look full screen, also ⌥Space)",
+"keys": "⌥⌘Y",
 "fixed": false
 },
 {
@@ -90,13 +125,6 @@ window.DOCS_SHORTCUTS = {
 "group": "File",
 "title": "Add to Sidebar",
 "keys": "⌃⌘T",
-"fixed": false
-},
-{
-"id": "file.transcribe",
-"group": "File",
-"title": "Transcribe…",
-"keys": "⌥⌘T",
 "fixed": false
 },
 {
@@ -132,6 +160,13 @@ window.DOCS_SHORTCUTS = {
 "group": "File",
 "title": "Close window (all its tabs)",
 "keys": "⇧⌘W",
+"fixed": false
+},
+{
+"id": "file.closeAll",
+"group": "File",
+"title": "Close all windows",
+"keys": "⌥⌘W",
 "fixed": false
 },
 {
@@ -184,17 +219,17 @@ window.DOCS_SHORTCUTS = {
 "fixed": false
 },
 {
+"id": "edit.deselectAll",
+"group": "Edit",
+"title": "Deselect all",
+"keys": "⌥⌘A",
+"fixed": false
+},
+{
 "id": "edit.find",
 "group": "Edit",
 "title": "Search this folder (the search palette)",
 "keys": "⌘F",
-"fixed": false
-},
-{
-"id": "search.palette",
-"group": "Edit",
-"title": "Search Everywhere (the ⌘K palette)",
-"keys": "⌘K",
 "fixed": false
 },
 {
@@ -265,6 +300,83 @@ window.DOCS_SHORTCUTS = {
 "group": "View",
 "title": "Show / hide hidden files",
 "keys": "⇧⌘.",
+"fixed": false
+},
+{
+"id": "view.statusBar",
+"group": "View",
+"title": "Show / hide status bar",
+"keys": "⌘/",
+"fixed": false
+},
+{
+"id": "view.preview",
+"group": "View",
+"title": "Show / hide preview (Column view's preview column, the Gallery's info)",
+"keys": "⇧⌘P",
+"fixed": false
+},
+{
+"id": "view.tabBar",
+"group": "View",
+"title": "Show / hide tab bar",
+"keys": "⇧⌘T",
+"fixed": false
+},
+{
+"id": "view.fullScreen",
+"group": "View",
+"title": "Enter / exit full screen",
+"keys": "⌃⌘F",
+"fixed": false
+},
+{
+"id": "sort.none",
+"group": "View",
+"title": "Sort By: None (by name, like the folder's own order)",
+"keys": "⌃⌥⌘0",
+"fixed": false
+},
+{
+"id": "sort.name",
+"group": "View",
+"title": "Sort By: Name",
+"keys": "⌃⌥⌘1",
+"fixed": false
+},
+{
+"id": "sort.kind",
+"group": "View",
+"title": "Sort By: Kind",
+"keys": "⌃⌥⌘2",
+"fixed": false
+},
+{
+"id": "sort.opened",
+"group": "View",
+"title": "Sort By: Date Last Opened",
+"keys": "⌃⌥⌘3",
+"fixed": false
+},
+{
+"id": "sort.added",
+"group": "View",
+"title": "Sort By: Date Added",
+"keys": "⌃⌥⌘4",
+"fixed": false
+},
+{
+"id": "sort.modified",
+"group": "View",
+"title": "Sort By: Date Modified",
+"keys": "⌃⌥⌘5",
+"fixed": false
+},
+{
+"id": "sort.size",
+"group": "View",
+"title": "Sort By: Size",
+"keys": "⌃⌥⌘6",
 "fixed": false
 },
 {
@@ -373,13 +485,6 @@ window.DOCS_SHORTCUTS = {
 "fixed": false
 },
 {
-"id": "view.closePane",
-"group": "View",
-"title": "Close pane",
-"keys": "⇧⌘\\\\",
-"fixed": false
-},
-{
 "id": "view.nextPane",
 "group": "View",
 "title": "Next pane",
@@ -471,6 +576,20 @@ window.DOCS_SHORTCUTS = {
 "fixed": false
 },
 {
+"id": "go.network",
+"group": "Go",
+"title": "Network",
+"keys": "⇧⌘K",
+"fixed": false
+},
+{
+"id": "go.library",
+"group": "Go",
+"title": "Library (~/Library)",
+"keys": "⇧⌘L",
+"fixed": false
+},
+{
 "id": "go.airdrop",
 "group": "Go",
 "title": "AirDrop",
@@ -489,27 +608,6 @@ window.DOCS_SHORTCUTS = {
 "group": "Go",
 "title": "Go to folder…",
 "keys": "⇧⌘G",
-"fixed": false
-},
-{
-"id": "go.server",
-"group": "Go",
-"title": "Connect to Server…",
-"keys": "⌥⌘K",
-"fixed": false
-},
-{
-"id": "go.index",
-"group": "Go",
-"title": "Index subfolders",
-"keys": "⇧⌘I",
-"fixed": false
-},
-{
-"id": "go.reload",
-"group": "Go",
-"title": "Reload",
-"keys": "⌘R",
 "fixed": false
 },
 {
@@ -1018,6 +1116,11 @@ window.DOCS_SHORTCUTS = {
 "keys": "Ctrl+Shift+R"
 },
 {
+"id": "showInFolder",
+"title": "Show in Folder",
+"keys": "Ctrl+Shift+O"
+},
+{
 "id": "viewGrid",
 "title": "Large icons",
 "keys": "Ctrl+Shift+1"
@@ -1193,6 +1296,16 @@ window.DOCS_SHORTCUTS = {
 "keys": ""
 },
 {
+"id": "cullingKeys",
+"title": "Culling Keys on / off",
+"keys": ""
+},
+{
+"id": "cullingAdvance",
+"title": "Move to Next After Rating on / off",
+"keys": ""
+},
+{
 "id": "workspace1",
 "title": "Workspace 1",
 "keys": "Alt+1"
@@ -1238,6 +1351,16 @@ window.DOCS_SHORTCUTS = {
 "keys": "Alt+9"
 },
 {
+"id": "toggleHidden",
+"title": "Show or hide hidden files",
+"keys": "Ctrl+H"
+},
+{
+"id": "compareFolders",
+"title": "Compare Folders",
+"keys": ""
+},
+{
 "id": "toggleSidebar",
 "title": "Show or hide the sidebar",
 "keys": "Ctrl+Shift+S"
@@ -1246,6 +1369,41 @@ window.DOCS_SHORTCUTS = {
 "id": "toggleDropZone",
 "title": "Show or hide the Drop Zone",
 "keys": "Ctrl+Shift+B"
+},
+{
+"id": "deselectAll",
+"title": "Deselect all",
+"keys": "Ctrl+Shift+A"
+},
+{
+"id": "fullScreen",
+"title": "Full screen",
+"keys": "F11"
+},
+{
+"id": "sortName",
+"title": "Sort by Name",
+"keys": ""
+},
+{
+"id": "sortType",
+"title": "Sort by Type",
+"keys": ""
+},
+{
+"id": "sortModified",
+"title": "Sort by Date modified",
+"keys": ""
+},
+{
+"id": "sortCreated",
+"title": "Sort by Date created",
+"keys": ""
+},
+{
+"id": "sortSize",
+"title": "Sort by Size",
+"keys": ""
 }
 ]
 };

@@ -5,8 +5,8 @@ Thumbnails and hover-scrubbing for video, Lottie / Rive / 3D previews, tabs and 
 automatic transcripts, a media player with a queue, and more.
 
 **Website:** https://gmttuts.github.io/better-finder/
-**Download:** the latest `.dmg` is on the [Releases](https://github.com/gmttuts/better-finder/releases/latest) page
-(macOS 13 or later, Apple silicon and Intel).
+**Download:** from 1.0.0 on the website's [install page](https://betterthingslab.com/explora/install.html)
+(macOS 13 or later, Apple silicon and Intel). Beta versions stay on the [Releases](https://github.com/gmttuts/better-finder/releases) page.
 
 ## First launch
 

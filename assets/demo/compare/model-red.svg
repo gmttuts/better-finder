@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="584" viewBox="440 96 400 584">
+  <!-- The model from scripts/demo-media/scenes.html (model-red), alone, for the Compare demo's ad versions -->
+  <defs>
+      <linearGradient id="mr-dress" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8c0f1c"/><stop offset=".45" stop-color="#d7263a"/><stop offset=".7" stop-color="#e8475a"/><stop offset="1" stop-color="#9a1222"/></linearGradient>
+      <linearGradient id="mr-skin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b47a5c"/><stop offset=".5" stop-color="#e0a988"/><stop offset="1" stop-color="#c58b6a"/></linearGradient>
+      <radialGradient id="mr-shadow"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    </defs>
+    <ellipse cx="640" cy="652" rx="190" ry="22" fill="url(#mr-shadow)"/>
+    <!-- legs and heels -->
+    <path d="M612 520 L600 640 M664 520 L690 636" stroke="url(#mr-skin)" stroke-width="22" stroke-linecap="round"/>
+    <path d="M586 646 L612 642 L606 654 Z M680 640 L708 638 L702 652Z" fill="#141014"/>
+    <!-- the dress: fitted at the top, a long skirt that swings out -->
+    <path d="M604 226 C596 280 606 320 618 340 C560 430 520 520 498 600 C560 618 720 622 800 596 C770 520 720 430 668 340 C680 320 690 280 682 226 C660 236 626 236 604 226Z" fill="url(#mr-dress)"/>
+    <path d="M630 350 C610 440 590 520 570 606 M652 350 C668 440 690 520 720 608 M640 352 C640 450 642 530 646 612" fill="none" stroke="#7a0c18" stroke-width="5" opacity=".45"/>
+    <path d="M606 336 C630 346 660 346 680 336" fill="none" stroke="#6e0a14" stroke-width="10"/>
+    <!-- arms: one on the hip, one down -->
+    <path d="M604 236 C574 262 560 300 574 334 C584 352 604 350 616 340" fill="none" stroke="url(#mr-skin)" stroke-width="20" stroke-linecap="round"/>
+    <path d="M682 236 C702 290 712 350 716 410" fill="none" stroke="url(#mr-skin)" stroke-width="19" stroke-linecap="round"/>
+    <!-- neck, head, hair in a bun -->
+    <rect x="630" y="196" width="26" height="40" rx="10" fill="#c78f6e"/>
+    <ellipse cx="643" cy="168" rx="34" ry="42" fill="url(#mr-skin)"/>
+    <path d="M608 170 C600 120 640 104 668 118 C686 128 684 150 678 162 C664 140 636 136 616 156Z" fill="#2a1a14"/>
+    <circle cx="676" cy="122" r="20" fill="#2a1a14"/>
+    <path d="M636 194 Q646 200 656 194" fill="none" stroke="#b2263a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M628 166 l10 0 M654 166 l10 0" stroke="#2a1a14" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="612" cy="180" r="5" fill="#f5d37a"/>
+</svg>
